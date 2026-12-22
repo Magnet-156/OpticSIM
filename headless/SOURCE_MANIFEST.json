@@ -1,0 +1,2284 @@
+{
+  "created": "2026-10-22",
+  "headlessVersion": "0.18.0",
+  "sourceSiteVersion": 48,
+  "latestHostedVersionObserved": 56,
+  "sourceCommit": "8e236e543e74ee8413d910b81cec6dbf9654b87e",
+  "liveSiteUpdated": false,
+  "allInheritedFilesMatchV48": false,
+  "scope": "Selected model, engine, runtime and notices plus new headless interfaces; not the GUI application. Manifest excludes itself.",
+  "divergences": {
+    "engine/native/trace.hpp": "0.10.0 engine fixes (rare-ray handling, scene reuse across seeds, readable error codes), authorised by the user on 2026-10-23. A ray whose interface evaluation throws ends as an unresolved ray (power booked as unresolvedPower, up to 32 events reported with reason and position) instead of aborting the whole trace; physical-evaluator error codes carry their text.",
+    "engine/native/bridge.cpp": "0.10.0 engine fixes (rare-ray handling, scene reuse across seeds, readable error codes), authorised by the user on 2026-10-23. Merges and reports unresolved power, rays and events; energyResidual includes unresolved power; new ow_update_sources export changes source ray counts and seeds on a prepared scene without re-preparing it.",
+    "engine/native/physics.hpp": "0.10.0 engine fixes (rare-ray handling, scene reuse across seeds, readable error codes), authorised by the user on 2026-10-23. Adds physics::error_text, a readable description for each physical-evaluator error code. No calculation changed. 0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. table() no longer returns NoTransmissionUnderTir: beyond the critical angle it returns zero transmission and reflection R + T with bare-interface phases (a calculation change, unlike the 0.10.0 edit). Also vendor-neutral wording in one comment.",
+    "engine/native/prepared-physics.hpp": "0.10.0 engine fixes (rare-ray handling, scene reuse across seeds, readable error codes), authorised by the user on 2026-10-23. Error messages use physics::error_text. No calculation changed.",
+    "scripts/build-compiled-engine.sh": "0.10.0 engine fixes (rare-ray handling, scene reuse across seeds, readable error codes), authorised by the user on 2026-10-23. Exports _ow_update_sources.",
+    "public/engine/compiled/optical-compiled.mjs": "0.10.0 engine fixes (rare-ray handling, scene reuse across seeds, readable error codes), authorised by the user on 2026-10-23. Rebuilt from the changed native sources with Emscripten 6.0.13 (scripts/build-compiled-engine.sh).",
+    "public/engine/compiled/optical-compiled.wasm": "0.10.0 engine fixes (rare-ray handling, scene reuse across seeds, readable error codes), authorised by the user on 2026-10-23. Rebuilt from the changed native sources with Emscripten 6.0.13 (scripts/build-compiled-engine.sh). 0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. Rebuilt with Emscripten 6.0.13 from the changes in geometry.cpp and physics.hpp; building the unchanged sources from this folder reproduced the 0.10.0 binary byte for byte beforehand. optical-compiled.mjs came out unchanged.",
+    "public/engine/compiled-driver.mjs": "0.10.0 engine fixes (rare-ray handling, scene reuse across seeds, readable error codes), authorised by the user on 2026-10-23. Adds updateSources(), the JavaScript side of ow_update_sources.",
+    "lib/optics/compiled-frame.mjs": "0.10.0 engine fixes (rare-ray handling, scene reuse across seeds, readable error codes), authorised by the user on 2026-10-23. Passes the unresolved-ray events through to the frame. Also vendor-neutral wording in the method description.",
+    "public/engine/nsc-bridge.py": "0.14.0 engine fixes from the December 2026 engine review, authorised by the user on 2026-12-07. An uncoated MIRROR object reflects as bulk aluminium (0.7+7i), as a blank reflective face does and as an uncoated mirror does in a polarization ray trace, instead of as an ideal mirror (reflectance 1); the audit adds a warning that says so. A detector lying in the plane of a traced surface is rejected (nsc_detector_conflicts, called at the end of nsc_scene) instead of recording nothing. 0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. nsc_detector_conflicts also rejects two overlapping detectors in one plane and a detector in a traced source's emitting plane; spheres use a unit-normal geometry (UnitNormalSphereGeometry); the TABLE total-internal-reflection warning is dropped for coatings by value and reworded for file tables. Also vendor-neutral wording in messages and comments; the component face attribute is surface_face.",
+    "public/engine/live-placement.py": "0.14.0 engine fixes from the December 2026 engine review, authorised by the user on 2026-12-07. A translation-only placement patch that would put a detector on a traced surface is refused (nsc_detector_conflicts on the moved frames), so the full preparation that follows rejects the layout. 0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. The placement-patch check passes the sources as well, so a move into another detector's or a source's plane is not patched and the full preparation rejects it.",
+    "public/engine/bridge.py": "0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. Glass lookup accepts only the glass named (plus the alias BK7 to N-BK7, with a warning), takes its wavelength range from the weighted wavelengths and the primary, and names the range when that is the cause. The ray aimer is created in build_design with the infinite-object starting slope taken at the stop (the library reads it one surface late, which made robust aiming drop rays), and each call's launch rays and unsolved count are recorded; trace_design warns about rays the aimer could not solve. imageFNO restores the pupil sign for an odd number of mirrors. diffraction returns the PSF window around the peak instead of every 2nd or 4th pixel. 0.17.0 surface types (toroidal, biconic, ideal lens), authorised by the user on 2026-12-07. build_design maps TOROIDAL to Optiland's toroidal geometry, BICONICX to BiconicGeometry (defined here, registered with the geometry factory as biconic: the standard biconic sag, which Optiland's own biconic is not) and PARAXIAL to Optiland's thin-lens surface. anamorphic_surfaces and first_order_note label first-order values as the y section when x differs; refuse_ideal_lens refuses wavefront-based analyses through a PARAXIAL surface; diffraction refuses designs with an ideal lens or with different x and y sections. 0.18.0 irregular surface, irregularity and wedge tolerances, authorised by the user on 2026-12-07. IrregularGeometry (registered as irregular) adds the standard Irregular terms Zs rho^4 + Za rho'y^2 + Zc rho^2 rho'y, normalised to the semi-diameter, to the standard sag; build_design places an IRREGULA surface in a frame decentred, then tilted about x and y around its vertex, and keeps later surfaces on the nominal frame; with the three terms zero it uses the standard geometry; a missing semi-diameter is refused. Also: the BICONICX geometry class is BiconicGeometry, registered as biconic; the component face attribute is surface_face.",
+    "lib/optics/files.ts": "0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. The RAIM aiming mode is read from the second value (a non-zero first value, as this toolkit wrote before, still means robust) and written there. A GFAC apodization type other than 0 is a blocking issue. The POLS issue is raised only for polarized light (first value 0). Numbers are parsed with a strict decimal pattern. Lines are split on CR, LF or CRLF. A field list shorter than FTYP announces raises a warning, which parseNative keeps. 0.17.0 surface types (toroidal, biconic, ideal lens), authorised by the user on 2026-12-07. PARM 0 with value 0 (written by the source tool) is skipped. XDAT records are judged after the surface is read: on a TOROIDAL surface without Zernike terms they have no effect and raise no issue; Zernike terms are a blocking issue; on other types XDAT stays a blocking issue. 0.18.0 irregular surface, irregularity and wedge tolerances, authorised by the user on 2026-12-07. ZMX export writes the semi-diameter of an IRREGULA surface as fixed (DIAM solve type 1); import records the DIAM solve type and gives a blocking issue for an IRREGULA surface whose semi-diameter is automatic or missing, and no solve warning for a fixed one. Also vendor-neutral wording in warning and error messages (\"ZMX\", \"external-solver numerical equivalence\").",
+    "public/engine/extended_geometry.py": "0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. CylinderLensGeometry.ray_intersect tests a side-face hit only on the coordinate that is not the side axis, so hits one rounding step outside the face are no longer discarded (the lens leaked 3 to 10 % of side-face rays). Also the component face attribute is surface_face (was vendor-named).",
+    "public/engine/coatings.py": "0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. A TABLE coating beyond the critical angle no longer stops the ray: it transmits nothing and reflects the reflectance plus transmittance of its largest-angle row, with the phases of the uncoated interface; the catalogue records which TABLE sections were written by value. Also vendor-neutral wording in comments; the vendor tutorial URL in SWP_SOURCE is replaced by a plain description.",
+    "lib/optics/nonsequential.ts": "0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. A line that is not an NS record inside the object list is kept in the object's raw records when another object record follows, so the engine's record whitelist rejects it instead of the importer dropping it and every later record of that object; bare carriage returns are line ends.",
+    "engine/native/geometry.cpp": "0.15.0 fixes from the December 2026 bug hunt, authorised by the user on 2026-12-07. The cylindrical side-face hit is tested only on the non-side coordinate, and sphere_hit returns the unit normal through the hit point instead of hit point / radius (the non-unit normal made the error grow about eightfold per internal reflection).",
+    "lib/optics/model.ts": "0.17.0 surface types (toroidal, biconic, ideal lens), authorised by the user on 2026-12-07. surfaceTypes lists TOROIDAL, BICONICX and PARAXIAL. validateDesign refuses a toroidal y^2 term, biconic parameters above 2, and an ideal lens without a focal length, with radius, conic or other parameters, without air on both sides, or as the image surface. 0.18.0 irregular surface, irregularity and wedge tolerances, authorised by the user on 2026-12-07. surfaceTypes lists IRREGULA. validateDesign refuses an irregular surface without a positive semi-diameter, as the image surface, with parameters above 8 or with tilts of 90 degrees or more. Also vendor-neutral wording in a comment and an error message.",
+    "engine/native/SCIPY-ATTRIBUTION.txt": "Vendor-neutral wording in the notice; no code changed.",
+    "public/engine/compiled/SCIPY-ATTRIBUTION.txt": "Vendor-neutral wording in the notice; no code changed.",
+    "engine/native/geometry.hpp": "Vendor-neutral wording in comments; no code or calculation changed.",
+    "lib/optics/component-import.ts": "Wording only: vendor-neutral names in comments and messages; no calculation changed.",
+    "lib/optics/component-placement.ts": "Vendor-neutral wording in comments; no code or calculation changed.",
+    "lib/optics/gradient-data.ts": "Vendor-neutral wording in comments; no code or calculation changed.",
+    "lib/optics/import.ts": "Wording only: vendor-neutral names in comments and messages; no calculation changed.",
+    "lib/optics/nsc-edit.ts": "Wording only: vendor-neutral names in comments and messages; no calculation changed.",
+    "lib/optics/optical-connections.ts": "Vendor-neutral wording in comments; no code or calculation changed.",
+    "lib/optics/optical-library.ts": "Uses importOpticsFolder and ./optics-folder.ts (renamed from the v48 folder importer); no behaviour changed.",
+    "lib/optics/zar.ts": "Wording only: vendor-neutral names in comments and messages; no calculation changed.",
+    "lib/optics/optics-folder.ts": "Renamed from the v48 folder importer (importOpticsFolder); the missing-coating-response message names an \"optics folder\". No other change.",
+    "public/engine/coating_responses.py": "Vendor-neutral wording in the module docstring; no code changed.",
+    "public/engine/grin9.py": "Vendor-neutral wording in the docstring; the per-component face attribute is surface_face (was a vendor-named attribute).",
+    "public/engine/nsc-browser-manifest.json": "Vendor-neutral wording in one limitation note.",
+    "public/engine/nsc-export.py": "Reads and writes the component face attribute as surface_face (renamed from a vendor-named attribute).",
+    "public/engine/nsc-properties.py": "Vendor documentation URLs, sample paths, and legacy wording replaced by neutral descriptive text; internal header-baseline constant renamed; no calculation changed.",
+    "public/engine/pob.py": "Vendor-neutral wording in the docstring; no code changed.",
+    "public/engine/polarization.py": "Vendor-neutral wording in the docstring; no code changed."
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 59,
+      "sha256": "c387cb2532b3118f5e029fe1f79e31f82cfbafe0938832663524c9430795a7da",
+      "inheritedV48": false
+    },
+    {
+      "path": ".prettierignore",
+      "bytes": 137,
+      "sha256": "6a35b5161580bcb73aa10578cc6c1a1250f09233c81def29cd07d44cfb665d22",
+      "inheritedV48": false
+    },
+    {
+      "path": ".prettierrc.json",
+      "bytes": 154,
+      "sha256": "d4f0952a93c7906425c6dc2533416e30f604ccfcb40fdf2a26d2307903036293",
+      "inheritedV48": false
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 7229,
+      "sha256": "1e7dd5475edf5a0376e3b95e01d17e64adbd5d7849a6ccf136dcf81dd0b657d7",
+      "inheritedV48": false
+    },
+    {
+      "path": "AGENT_GUIDE.md",
+      "bytes": 27541,
+      "sha256": "b630bab3f311a9c01b9d15d14993a2821ec2f3547f66b150622e2a7107539837",
+      "inheritedV48": false
+    },
+    {
+      "path": "RAMAN.md",
+      "bytes": 47118,
+      "sha256": "23bb1f0eea02c11ae005c95669b7f2102c64f341951cc074c7bfff2ff1a2ac13",
+      "inheritedV48": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 53509,
+      "sha256": "66a6acebb392d797e5e3b7683ade682f76a806846aeb8eb66c2913de543c6363",
+      "inheritedV48": false
+    },
+    {
+      "path": "bench/agent.mjs",
+      "bytes": 3323,
+      "sha256": "dc8c9333a5188fb940dd52bcb021e0a578b49a5d4681e28f9867d3f22d75f326",
+      "inheritedV48": false
+    },
+    {
+      "path": "bench/benchmark.mjs",
+      "bytes": 10927,
+      "sha256": "09d1d97a1c05e26f527ba9b2fd35ef99aea22b9ad35dddd99368ebeab1a2959d",
+      "inheritedV48": false
+    },
+    {
+      "path": "bench/features.mjs",
+      "bytes": 6453,
+      "sha256": "d24e767bca7325f9509edbad64585dc9150beb432ee8b36471032260a2430b1e",
+      "inheritedV48": false
+    },
+    {
+      "path": "bench/optimizers.mjs",
+      "bytes": 4052,
+      "sha256": "0c1919de271884b32a21751d7278fb33017e52a64c8ada5d3d942b3bacd88cf1",
+      "inheritedV48": false
+    },
+    {
+      "path": "bench/parallel.mjs",
+      "bytes": 6346,
+      "sha256": "9f1383e141ec0145377e1f5ef226c415ffdf424ed662f692bf65c5afc7f9f9d1",
+      "inheritedV48": false
+    },
+    {
+      "path": "bench/problems.mjs",
+      "bytes": 2815,
+      "sha256": "f38d65689db1c7b3692da2ea393beeddb778a812bd8b0b32fc91d69f3bdc211a",
+      "inheritedV48": false
+    },
+    {
+      "path": "bench/raman.mjs",
+      "bytes": 4031,
+      "sha256": "6d096154643eeb2acd6190f8fc76239bdad556246e7b015c6c6dc0b57ead4485",
+      "inheritedV48": false
+    },
+    {
+      "path": "bench/robustness.mjs",
+      "bytes": 5490,
+      "sha256": "a1bbd2c252dfc0bb36753b485b5a3a3c07ac0e48dea5033cd8acb9259ee34e7b",
+      "inheritedV48": false
+    },
+    {
+      "path": "bench/stockcat-check.mjs",
+      "bytes": 4441,
+      "sha256": "04b03a08060edc8643e73c8815d68b56e3b52d1910c7064971aaf97379d28159",
+      "inheritedV48": false
+    },
+    {
+      "path": "bin/owb.mjs",
+      "bytes": 21523,
+      "sha256": "549eb8c143290589cf1d4e07e32d1dd13b1dd85d77e74cce7bbd5786f1124d5f",
+      "inheritedV48": false
+    },
+    {
+      "path": "engine/native/SCIPY-ATTRIBUTION.txt",
+      "bytes": 1300,
+      "sha256": "061bf201bb39594c20cc2348566ef89d0edbb6a55c6ca0ebd964bb07d60ad680",
+      "inheritedV48": true,
+      "v48Sha256": "1806b8c86f61c883e3fc687dd9b26929f95ee3cea8bd01e106d7f6b81ba51adb"
+    },
+    {
+      "path": "engine/native/SCIPY-LICENSE.txt",
+      "bytes": 1536,
+      "sha256": "c29fb8e5936f33237a8b15256b4c6e93037f05bbf58c3d7b5755aede4c200173",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/accelerated.hpp",
+      "bytes": 11391,
+      "sha256": "768086679a66c8625ee4ee87b12d4d2855b9440777a52afaf550dc6c4b4cfa62",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/beam.hpp",
+      "bytes": 24105,
+      "sha256": "59c0dfe0c91326cf042f97f7c232778da55e8d710c4bfb7442f35289eba1b20b",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/boundary-media.hpp",
+      "bytes": 2396,
+      "sha256": "5c74515574accf652d24647fe797d23e6556170fd54583c982bf39022935c2da",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/bridge.cpp",
+      "bytes": 26163,
+      "sha256": "4ae1fb53eb8cf57e9d22de8aa1a792e31969d02b3007cc4b3d09f8bec1225c16",
+      "inheritedV48": true,
+      "v48Sha256": "f318b10ef585c7e83a93f73c9f47446118edfb811db09d02ba3de4941f39c93b"
+    },
+    {
+      "path": "engine/native/bulk-mirror.hpp",
+      "bytes": 738,
+      "sha256": "f3e18dfb5db917406bb0aca87ad19f6cc7dea15c713d013931ff8e362cef5b48",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/contains4.hpp",
+      "bytes": 3122,
+      "sha256": "01823e3e0f816733f1a8c98cc523ed3aea44d973aa70755481c7c8c83665308e",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/dop853-tableau.hpp",
+      "bytes": 4136,
+      "sha256": "fb44a9125235be4c833d0c53987393c8eef448bb7d0924a7d12be3b5ba5daac0",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/fiber-entrance.hpp",
+      "bytes": 3964,
+      "sha256": "ed5ca9bc8331e81ebe7bbb5432e11e89876756fe1676fd54ce3a54318f72eae4",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/geometry.cpp",
+      "bytes": 25109,
+      "sha256": "1aaa6f103706367425500a31206a00a73a06f8f0661bafa5e64d73b619c8cee7",
+      "inheritedV48": true,
+      "v48Sha256": "19aba6d790cbf8db52b818e2932ba18f9c06545d5094e0db4a20ee08a0189999"
+    },
+    {
+      "path": "engine/native/geometry.hpp",
+      "bytes": 4358,
+      "sha256": "f50137a2b1fb365d198cc1a08bfba370b955ea7b8449f0512d341721e20043ff",
+      "inheritedV48": true,
+      "v48Sha256": "08d160c8394da11543a692fa7b7f103716480822ecb2133ff7224d71b5f5dd01"
+    },
+    {
+      "path": "engine/native/grin.hpp",
+      "bytes": 33032,
+      "sha256": "7436ab87ea0b6af180382a5b7aa4ad7a5dcc72097d27efed29f618b1baf714d5",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/json.hpp",
+      "bytes": 953436,
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/physics.hpp",
+      "bytes": 15463,
+      "sha256": "1cc73c17a6e505592756c073bec670cf0aaa3d96eb8787688e6e08b5bc1b2228",
+      "inheritedV48": true,
+      "v48Sha256": "1b05629d958161adc8402cdb03b038db2a850e46bb377c99f01175e86006f1aa"
+    },
+    {
+      "path": "engine/native/polarization2.hpp",
+      "bytes": 2997,
+      "sha256": "e877f391f2fcdc7b5b5ea23fc8847397a221d7a463a421146f4fba7ffa54c932",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/prepared-physics.hpp",
+      "bytes": 5236,
+      "sha256": "06b50dbcf8c71974d62bee30cbdf7cd2d93dcec9c0f4cce001bc7446cc9acff7",
+      "inheritedV48": true,
+      "v48Sha256": "3b9f8dec858f482f0324fee4acb105f3913aa1c07468fb472d8bb20a2900d3d7"
+    },
+    {
+      "path": "engine/native/scene.hpp",
+      "bytes": 16221,
+      "sha256": "691f0e8e60a92963b374ac55a81cb551b9447ecd764fd93264ba3dc3e7f1a933",
+      "inheritedV48": true
+    },
+    {
+      "path": "engine/native/trace.hpp",
+      "bytes": 28578,
+      "sha256": "2c8ece09cef4e1636061dc24b249d93eb04b05f72949d4174cce175bdb46b5be",
+      "inheritedV48": true,
+      "v48Sha256": "fb004d04f485a48f22467ab26fb46aec485ee414914524cf515c4db98539b6bb"
+    },
+    {
+      "path": "examples/achromat-pair-optimized-robust.optics.json",
+      "bytes": 5011,
+      "sha256": "4ba5c94ff369e213e6ba00e41782f77470b2d8183eeea65316308ba7da6b952c",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/achromat-pair-optimized.optics.json",
+      "bytes": 4804,
+      "sha256": "66687882d931791a480fa9b77916028ecd8ca6bdb0097c22aecd66d89f066cae",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/achromat-pair.optics.json",
+      "bytes": 4788,
+      "sha256": "fbe8095f8815f51d446375638a811ffa6361ed4bb57adebc2a755b2d0cdf3168",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/agent-loop.mjs",
+      "bytes": 2848,
+      "sha256": "929eaa2359838b765ae9384bc2f1be47e85d13f35ad8552d41266fbe8ce6a162",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/candidates.json",
+      "bytes": 224,
+      "sha256": "e06c9055378717cc5e5330bd864188be1597845f4a22e9219e90b231bd35e827",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/compare-raman-edge.mjs",
+      "bytes": 4202,
+      "sha256": "120d5ba836520627a036cc1d1dd0b880286217f85064adcadd3737d4f056b1f5",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/compare-raman-fibers.mjs",
+      "bytes": 1499,
+      "sha256": "417a2df015be541a06a6d8165310058d13de464b6ef291bfbd2a485e7e2c5165",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/compare-raman-objectives.mjs",
+      "bytes": 7795,
+      "sha256": "d67f52119418ec75fe8947f17a1c8df2e0f7624ba4858c6c46000cd6b6caedeb",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/defocus-singlet.json",
+      "bytes": 52,
+      "sha256": "8a537589c6775d0be7584c2e50cef38c80bb46710849b8fc27bc0e913b8b8a4c",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/design-loop.mjs",
+      "bytes": 1790,
+      "sha256": "9cd718f798b9bff83be04ea44fb1d7bc2417cb3f813712192d332bafa1f0a076",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/mcp-config.json",
+      "bytes": 258,
+      "sha256": "d38e3570f2476cfcb3735f47dec265f9bb253b3054cbb3032f2d26d4bec477d6",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/optimize-achromat-dls.json",
+      "bytes": 603,
+      "sha256": "20521e72bc9b9651e37f8c84000a6b3bd9690f02801071cd99899dc2c516bbb7",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/optimize-achromat.json",
+      "bytes": 643,
+      "sha256": "41e60a9ef7081835cee62b2361ce025c9a0969ba02af4eeb17e5654c716408ea",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/optimize-nsc-detector.json",
+      "bytes": 298,
+      "sha256": "bab9d18a2c0bde7788b5d91ff3d6e520da9e6bb744962a74f13a9e3d2e30461a",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/optimize-singlet.json",
+      "bytes": 216,
+      "sha256": "68aa0230c7f161bc5bdba9ad93ad96e91919fb9c223ba934385d6bf9d0888c0d",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/raman-air-blank-edits.json",
+      "bytes": 369,
+      "sha256": "de9286067c113b318e598763333769e58529668a79c21284d7e7592c4e735a03",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/raman-dichroic-run.json",
+      "bytes": 142,
+      "sha256": "4852822fb36feb158e35bb8d0d0fb6c2d79a6aad8b3d87b86b9ef3d7ea4d4184",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/raman-dichroic.optics.json",
+      "bytes": 25118,
+      "sha256": "76efcb67129203042a717bef3f4179702b1b64ccf82aed2c4e4f7b1f6e9b7f50",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/raman-edge-run.json",
+      "bytes": 182,
+      "sha256": "c27710e3dc9c2eae3f14b01a7bc6e4eb6287a3b54fd205eec6cf3824ac382a82",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/raman-edge.optics.json",
+      "bytes": 28290,
+      "sha256": "e8f6048c782a6b36a56adab24c2db53546a8d74d7b91ae4cda9e0c11df22caef",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/raman-focus.optics.json",
+      "bytes": 16361,
+      "sha256": "54295450922922bf48b9848eb52ac2103fa67c402268d1c55d4fba17fe10e056",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/raman-silica.optics.json",
+      "bytes": 28370,
+      "sha256": "3ed8b3f0939b815e8cfff2102129def7a00d18e1abc89242da06fba71ced9a42",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/requests.ndjson",
+      "bytes": 312,
+      "sha256": "b21fbb11837e10251d85915a78b509c3f6cc8f4e43c655d5652dfc3cdce2ceba",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/save-best.mjs",
+      "bytes": 553,
+      "sha256": "dd63b1296430372bfee2f5c4fc262f3d7aeb7426b92be305ce9594596df1d37b",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/sweep-detector.json",
+      "bytes": 229,
+      "sha256": "68c2e5a759b26bc42c56f77d8c5e9489583406286f61aab4f0e07d3e0becaca7",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/sweep-raman-fiber-y.json",
+      "bytes": 328,
+      "sha256": "35a6c6de1415d411c0e8aa5514e0cefd6c340f0ea6d73b673c8821db248b72b6",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/sweep-raman-fiber-z.json",
+      "bytes": 332,
+      "sha256": "428c62f65a4b03493e2f7da0d97f76a270e05ce013c7a788819643210154f945",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/tolerance-achromat-alignment.json",
+      "bytes": 1794,
+      "sha256": "4b3e8255d0266b36868ac61d7706ee92ab621a175953ed5a1cde4f2819e58ae9",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/tolerance-achromat-glass.json",
+      "bytes": 1608,
+      "sha256": "b947e646df6925c661c509da96ff93cd3032fec22072381a365533c0f8973159",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/tolerance-achromat-surfaces.json",
+      "bytes": 1404,
+      "sha256": "e126f3a4900023d72ba6d082fac6412decd320b2a19796d5da3844bc6d82e70d",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/tolerance-achromat.json",
+      "bytes": 1888,
+      "sha256": "a1b0c3b4e3d7368c383d988d2315522a68d296e7e080d842aa282d3f4e83e672",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/tolerance-raman-silica.json",
+      "bytes": 910,
+      "sha256": "9cba03a39efde57d73c5ef8c8f2ad307e5670c0c58676168be3801795b04aa1d",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-library-synthetic/README.md",
+      "bytes": 739,
+      "sha256": "c80d39d2e1a564a896768b6f269c8e44d7eb2c639389f83a1fe9e813f0ab0e10",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-library-synthetic/SYN-ACH-50.zmx",
+      "bytes": 1451,
+      "sha256": "0adb51a2f646863b894a00ad062767af7b22a7db0880ef9a2a20d176702dd549",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-library-synthetic/SYN-ASPH-8.zmx",
+      "bytes": 1292,
+      "sha256": "551186286d08d1d7471d6d13c83d53306f61af5700452412b8896edeaaa98781",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-library-synthetic/SYN-PCV-50.zmx",
+      "bytes": 1161,
+      "sha256": "6ac154763bf99fcc4b2e015fca2cb42f789e8517002db52634826015117608b0",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-library-synthetic/SYN-PCX-100.zmx",
+      "bytes": 1211,
+      "sha256": "e6ceefebb49229ae62b29e9f0bf9f342c9a08b7bd038512dc4e2de0aa5222960",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-library-synthetic/SYN-PCX-50-IN.zmx",
+      "bytes": 1225,
+      "sha256": "7ba39a64635511dcdbf1d1d9efc7be9af3aa6a493059c657970428a576b60261",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-library-synthetic/SYN-PCX-50.zmx",
+      "bytes": 2420,
+      "sha256": "d4ab1157b535afcc43e6a3e83334d0530a73a173d473c716508552d263054d81",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-library-synthetic/SYN-SCATTER.zmx",
+      "bytes": 1199,
+      "sha256": "9273d852279c7164c675ab7f42f5fc695542a9236abd160b73af6bed0074aa4a",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-library-synthetic/SYNTHETIC-TEST.AGF",
+      "bytes": 137,
+      "sha256": "d799ef9a251b33bc88a2461844265c2828f373d2f0cb7baf3b70e19990e741c1",
+      "inheritedV48": false
+    },
+    {
+      "path": "examples/vendor-swap.mjs",
+      "bytes": 4497,
+      "sha256": "4eb81d1f6637b165666a28a9762878ed93a4fcecdcc1c9762b4a938de5e2b971",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/api.mjs",
+      "bytes": 29421,
+      "sha256": "7348d36489a22c79d4fccd345f03d9c93e73d17010b9e95eff4fd32e04734587",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/compiled-worker.mjs",
+      "bytes": 3107,
+      "sha256": "4919019efacc8ded2670a4ebb5d3cbfa35c925e61718b28c731b0999fdd3d10f",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/component.mjs",
+      "bytes": 30008,
+      "sha256": "819e3a419aadb137da1502860604165537098554d8f7776d0f59032ecfd9247f",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/daemon.mjs",
+      "bytes": 17447,
+      "sha256": "3a5153b025ebfa2ebe79fbeb5feae94c38bed80cd08bf5631145575941ec1c8d",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/design.mjs",
+      "bytes": 42910,
+      "sha256": "b08951f31e7e6ddd12b29c132665919568328217dc1b6844ba950a9a5f6996fa",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/engine-options.mjs",
+      "bytes": 8589,
+      "sha256": "f41bae8b8f08e18bedba3e588fadf8dfa4c543be3a338ad67f4a4c8bb256979f",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/engine.mjs",
+      "bytes": 59480,
+      "sha256": "e78513dec11d8fddbb110fbf31aaeb4858c9da5c0c1cebd438ecfc05386830ce",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/envelope.mjs",
+      "bytes": 10609,
+      "sha256": "06c355ce90ca72249039060372472d1b02d5fb6f5e438910834f4a4699765804",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/errors.mjs",
+      "bytes": 5122,
+      "sha256": "484aefa94347f3c3e1953292779ae07fa95eedc07a9815e80fee12b110507e68",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/fast-placement.mjs",
+      "bytes": 16716,
+      "sha256": "bb12b34c80944a2756584c3cbe6650b73808bb00d36fadc8133b48a651521b9a",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/geometry.mjs",
+      "bytes": 14334,
+      "sha256": "4e4ea8dd58d6e9788251b472ab41c166c133a4cb15eed0ed5f333520edc9b9b8",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/glass.mjs",
+      "bytes": 9037,
+      "sha256": "7fc8f378f6b412918192bf4ef6eef2cb6809b7833f30dd7ab20343ab561c4c73",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/index.mjs",
+      "bytes": 908,
+      "sha256": "8ac2d2886f45abbfe661ab450497e6ef9c67edfb33619b662339fb26bd5d8309",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/layout.mjs",
+      "bytes": 11450,
+      "sha256": "fd93539eb71e2492271d1c10e88c4fc0437b2505e104d2a20d24f48d95479f7b",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/library.mjs",
+      "bytes": 15629,
+      "sha256": "4b7b8f4fc0fe273dbb434857da1827cde12f6294ecf5c504a91b1314dfdb58db",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/load.mjs",
+      "bytes": 13621,
+      "sha256": "d0e009aec4d264fe74837fa013398b6abb078fac2c40f8a247f9aff14c1c3c71",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/mcp.mjs",
+      "bytes": 29383,
+      "sha256": "75cc7e4247a8bb03045638b6a95fa0bb7291f88c9127146a112ebf4e468b5e18",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/native-addon.mjs",
+      "bytes": 847,
+      "sha256": "7c31049adbf9aefb25f3ddc672182a502fe28fa980859a73eb035d7d80ac1688",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/native/addon.cpp",
+      "bytes": 57794,
+      "sha256": "f6aceb1884bdc60cb34662a0c45325433c478eaa39cef272eb0563051129fc7d",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/native/nsc_engine.hpp",
+      "bytes": 41303,
+      "sha256": "19b9bbe004cfc388728fd2c324adcc4e29a1a3223f1a42a0a547a46013a9d2da",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/native/nsc_fast.hpp",
+      "bytes": 106362,
+      "sha256": "8084cad437bf1ee4dee8108333a3d3ec44584a28b56a396040436ffbe600d270",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/native/optiland-glasses.json",
+      "bytes": 257204,
+      "sha256": "bd807acb65faf7ff749acdba213d309e7026838390ea43efe4f4be42b0ea1f3d",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/native/raman.hpp",
+      "bytes": 200954,
+      "sha256": "12bb161cd7e38a447f82ed11d849767ec1ce0bd2966359fd7773536c03a3241c",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/native/raman_glass.hpp",
+      "bytes": 14543,
+      "sha256": "568dc0c6cab94d61b8a914491d5fb262a2fa7deddf66cadc49de2394fb4085ce",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/native/seq_engine.hpp",
+      "bytes": 41174,
+      "sha256": "20648cf7d81d384e3f17009ad1284030187a46bfa863426f9f01b6c295638e36",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/nsc-build.mjs",
+      "bytes": 24925,
+      "sha256": "876470a148535a5e046d10d3e72a07593b3bbb98291d3d55721eff5a4cc213fd",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/perturb.mjs",
+      "bytes": 8790,
+      "sha256": "c4398facc7a512d7bb9cf2050e2c77e154e31d0a567ced2946ef50cabbae4c9f",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/python-runtime.mjs",
+      "bytes": 7151,
+      "sha256": "baa91ee6d22692f6150369134de1d6febc2f3c0b218167608950104b1cbe7cfe",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/raman.mjs",
+      "bytes": 28824,
+      "sha256": "829f114a24f1f27755bc9da37e5492ad57589a991f777c7041115c771ca4c9e9",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/report.mjs",
+      "bytes": 10711,
+      "sha256": "3c61d33ba93f1228f045e129d47c0639d7397bf7efe17990304b50508f9a3639",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/runtime.py",
+      "bytes": 13056,
+      "sha256": "a5324728893e796de8b449bbcf2988a0a4183a042bce47fc050749412932cc25",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/scene-cache.mjs",
+      "bytes": 2157,
+      "sha256": "521e089a1e40039d67c1c4fba5c364b72758dddb61604fe4d8cd433c5012a5cb",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/schema.mjs",
+      "bytes": 43542,
+      "sha256": "eac3f1eab04272af60a1a11502dcc0ce851c124b907147fbfb3d254e09da98c6",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/search.mjs",
+      "bytes": 1375,
+      "sha256": "fe11a5d9e361f833bfcea676751501f2e00739f824a3109989a2c87559f90814",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/search/dls.mjs",
+      "bytes": 6113,
+      "sha256": "8acaafcf876a227dc558cef4477b9f68de33a195828046de938e69637bb44177",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/search/measure.mjs",
+      "bytes": 29086,
+      "sha256": "52c5bc36350d6189abcfc5e741f6bdea0c64247d06e2bd485415ba48bf629da5",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/search/multistart.mjs",
+      "bytes": 11248,
+      "sha256": "fa63f7b6fed4e4248dc56fe1e2e41e4e30a1b1a43ff7e20430ee4cde5db077a0",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/search/objective.mjs",
+      "bytes": 15072,
+      "sha256": "4cbf28ff138950977fafb7dc620e817f59f8bf069b33f1de88866d0a71a494c3",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/search/optimize.mjs",
+      "bytes": 16412,
+      "sha256": "8b3b39ab6efc245887f564758c00ace8484e8a38e93406d5f4f36365c2036877",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/search/scan.mjs",
+      "bytes": 8506,
+      "sha256": "e723983ebfd679c967f6c61a954588b82370243374f32f31e028dbd8fdcb2f25",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/search/verify.mjs",
+      "bytes": 13325,
+      "sha256": "782fb39986c41b4d37c1d37a614a29e22d01f924de7d11106d413134aad466b5",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/seq-native.mjs",
+      "bytes": 28676,
+      "sha256": "5c44d2ed0d8de0d81016ec895faafd2a670a0c7a77269c8f2653c625282d9d09",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/seq_merit.py",
+      "bytes": 42035,
+      "sha256": "a4ca5f4fadb3039d2be7d23c573cdd488fedf48eeed6480f81d75521c491e3df",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/seq_transmission.py",
+      "bytes": 18499,
+      "sha256": "bebae53b0b6085097fd8d0147ce4c100d60f0014be1cda31e519b6b5dbc725a2",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/solves.mjs",
+      "bytes": 11581,
+      "sha256": "4efa25027e0ad25d05dc64033bf1676db6934ef43e59e4911081deafe1bca3ff",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/live-protocol.mjs",
+      "bytes": 18574,
+      "sha256": "7674b78c104a67a188b32b470c9da3a38b7606271603bf916501bbce87a044db",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/analysis.css",
+      "bytes": 15513,
+      "sha256": "1aff496b597aa0064e670bbf21984a306c72a55087af3919b4ae941fd620fcad",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/editing.css",
+      "bytes": 15306,
+      "sha256": "49e68e3a904a3a9a7d94bafa6e974102f6eca97aa2c120124831c93e216404b7",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/index.html",
+      "bytes": 703,
+      "sha256": "163deb51f902855619a6b62f5f8a9aab737ff0fd3befd3590a1910eabf8eafc4",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/commands.js",
+      "bytes": 7108,
+      "sha256": "f3814651d84a0f5fc79cd9ef8c4416926376b5080ef4237b7b2ff6ebe563f7cc",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/dock.js",
+      "bytes": 7604,
+      "sha256": "2fc6cd40027e983e1f988fec8ddc3039dcb1f2f7175cae74304017f18ca7e91f",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/files.js",
+      "bytes": 4806,
+      "sha256": "f07fed5afef8c26b0f496b0db70259bbd070b75bbb67e8e0a4747c078ee76822",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/icons.js",
+      "bytes": 4633,
+      "sha256": "21f011f2c1537482c3acacacb0d3b56c4fc909da066ff2e4cef2c3e791008e2e",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/live-client.js",
+      "bytes": 12190,
+      "sha256": "de034189e9d78437334ddc791ca8dd9af80c56c2add95ccbe0f849de48a03057",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/main.js",
+      "bytes": 13100,
+      "sha256": "140d6c20515b4ace91b06706a091f85338001fcd49e66f855d6477e9e1dfe787",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/analysis.js",
+      "bytes": 35071,
+      "sha256": "dd6f51e4c7cd7a10fd22f67f4322ff1a655b7b9382b8a7a9244cf49a3a9a2c84",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/editor.js",
+      "bytes": 25039,
+      "sha256": "1456cedc2ba7bc350b1199c942dd8a5bb6a79364d1544f88c3ddfa89d205338f",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/inspector.js",
+      "bytes": 19024,
+      "sha256": "772a9df00924760fd813efc673d7ae9a76620fbc1a73bf84807b3453a1df6025",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/messages.js",
+      "bytes": 2270,
+      "sha256": "dab00cfc2da483dee81e1982748d00d5d8e23fb0af42772aafc4754d1009f8fb",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/navigator.js",
+      "bytes": 5501,
+      "sha256": "22dbe7d5800e218cc5c81eff59e134d13ce623933226d3c055b7445bf79cc7e6",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/parts.js",
+      "bytes": 17295,
+      "sha256": "6c5bca873761cb0f6286b8c8a4f4b60be997ada98f847c34d831e819e6443c49",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/raman-background.js",
+      "bytes": 8434,
+      "sha256": "2cfef7d5e5ee3cb73b13346b0430f24c4dcbcc68c953ef151eefab8d1d678f3d",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/raman.js",
+      "bytes": 27350,
+      "sha256": "7542396d5b9061a52d7a308486737b971747fd02eb6e6f941ca4f82982016c49",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/search.js",
+      "bytes": 26455,
+      "sha256": "4dbc730a65588fce666e102b0393d20b158a19db7d83b85c4720b9e4c3c50265",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/panels/viewport.js",
+      "bytes": 41709,
+      "sha256": "b5c1e9e2fb1215822433b5edf11baafa2fa76000aff0421184cbe5d30b19b4cc",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/plot.js",
+      "bytes": 19233,
+      "sha256": "004b1d880f7a09c0c00e8e1c1318a6d1cdd0fdd5591a314b5078d6f54f9e7867",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/preferences.js",
+      "bytes": 569,
+      "sha256": "74762b80ad6ac90a7f10fb24fe2ae9c6062127a2e948ee7a4d4da6233df2ecf4",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/raman-settings.js",
+      "bytes": 2065,
+      "sha256": "14eaaceeb18b76f0c0d478804a9ba006c0793a2f38b2d0f8750f61209f6a3a6d",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/store.js",
+      "bytes": 6332,
+      "sha256": "761245f4c0c20293c254bd2d1b37aa9f72dbc682da810e120325bb225addcdd3",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/ui.js",
+      "bytes": 8002,
+      "sha256": "79aa9964a414d176b9322ec4e24f83a3a6a9a1aa3b4c06d3fcc04c7fc7a0b24e",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/js/workspace.js",
+      "bytes": 11668,
+      "sha256": "19a7a96408626efa334c29c65080b97cdc38feac138586d7bc1f99cb6c959147",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/mark.svg",
+      "bytes": 447,
+      "sha256": "3c87f57ad5dc692d480f21d309e28bfcbb48e54b41daa95f00d708ce2e57fa09",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/studio.css",
+      "bytes": 23062,
+      "sha256": "b8fd521efeb55e148cc9b82c9598eeda103766fa8c47e4f9ff91ec7339c86212",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/public/viewport.css",
+      "bytes": 7557,
+      "sha256": "cdb1b32c4c447ad768a11ff6e6c950c21f6f2b8074425d36ac12fdc67cd749b4",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/studio/server.mjs",
+      "bytes": 14225,
+      "sha256": "b32e1ab6d285d623b7ff3d5f714c1ec6afd82cc8c91a9235152f8a2419e8ea7f",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/summary.mjs",
+      "bytes": 3260,
+      "sha256": "ff924edaa5921c1edb10b0e5206c5ea72b6741c732de99ab47ad9af41f5a4820",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/tolerance.mjs",
+      "bytes": 34420,
+      "sha256": "58d720aa64df0b9a0967df3930ba7fee8d2f1a8e73b4895dae8ec2c49a3b5243",
+      "inheritedV48": false
+    },
+    {
+      "path": "headless/zmf.mjs",
+      "bytes": 5153,
+      "sha256": "d96d949ef46eb6829c39c0132f6960094fcb152311e8bc4877d5041ab7398182",
+      "inheritedV48": false
+    },
+    {
+      "path": "lib/axis-grid.ts",
+      "bytes": 1486,
+      "sha256": "6611f9c707e4e0d103c8018e6de4604999f8c112364c36c33eec3389af913c8d",
+      "inheritedV48": true,
+      "v48Sha256": "a0531ea51518777aea9a2e1ac65d25343e3aa021d7245c7078bdde572a076504",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/beam-drawing.ts",
+      "bytes": 5255,
+      "sha256": "677e72428b3ec0e3e150df5b365c3db26316bcc917acd6c4f3bacc1deba74a8b",
+      "inheritedV48": true,
+      "v48Sha256": "d8f6e611e30d4cf09ff44928b046a1756d662d309e9047ece6f39b397a1cf043",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/beam-frame.ts",
+      "bytes": 1322,
+      "sha256": "8a0f0ebcb52b32688cd3db945530c0a9ac30416fe6f662285e1bad9bd09298bb",
+      "inheritedV48": true,
+      "v48Sha256": "e7406a366ee41d797a584241d8a62303ee40265fd921b9657635acff9ac72cba",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/beam-presenter.ts",
+      "bytes": 6014,
+      "sha256": "e38333e0058cd58d30a75fa4952d41f5d95d3e2d2425b5418278b6d59c0ec5ce",
+      "inheritedV48": true,
+      "v48Sha256": "a49ec44ed3dc6c288dd4c0ea334ad91db05103f07e5fa3d4770b9c48e0bbda2c",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/beam-raster.ts",
+      "bytes": 3495,
+      "sha256": "7e470fbd3ca1e81d40f32ac59e9cb77f7316c2892786b1f516d8c1f73d3899e1",
+      "inheritedV48": true,
+      "v48Sha256": "3aab5d3a57dbb92262e585c8489274fd6c753bcc94a02ded37c182584884ef22",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/beam-render.worker.ts",
+      "bytes": 1883,
+      "sha256": "b3d8408f28cbda6de5efc26b3a0ab34e83e6dabb1eef17bb391462174ab36572",
+      "inheritedV48": true,
+      "v48Sha256": "69eca99e6c2e781a4c46ab4d227382942be89e9433617087861afefd4313c06a",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/component-appearance.ts",
+      "bytes": 1807,
+      "sha256": "6f939f9f104f9f71134976984c43af467976a2fca476a3f8e957d1a5647e68ff",
+      "inheritedV48": true,
+      "v48Sha256": "1e8872a88cc42ef74abd6dfffb1c60f133246895e3de7d5930ebf419fed9ff35",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/dock-layout.ts",
+      "bytes": 9171,
+      "sha256": "4e0b9400982d53d1fc9e4e47c6dfeab8c8e69ca36be2b28271b7cc4800b92839",
+      "inheritedV48": true,
+      "v48Sha256": "123ae3babfe38205f022fc9726a59a33cda659d06451eda6984eeaaa9e98e149",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/analysis-json.ts",
+      "bytes": 397,
+      "sha256": "c50505e3b30b47e2692ba083775a1a7e39907d928c7cee3ce2ac79058314225e",
+      "inheritedV48": true
+    },
+    {
+      "path": "lib/optics/beam-legs.ts",
+      "bytes": 5746,
+      "sha256": "6efb4c2080bc2d727772dba9be66b1bf5dea852dd909f5b0ca5442afa3f87cac",
+      "inheritedV48": true,
+      "v48Sha256": "77eec569a185f5e2504dd05ecacf100fc950ba627fb5493a2aa9979625353d14",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/browser-store.ts",
+      "bytes": 2814,
+      "sha256": "352fd24741661dc8d9cf1c634baa1d8d231c30fbf98cd7fe547bdd18726b70db",
+      "inheritedV48": true,
+      "v48Sha256": "7f32a87e74935ff3ba616dfbfae3a83d041a6c00100f89f528c10e298301bdf9",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/client.ts",
+      "bytes": 7867,
+      "sha256": "25c3ccc6b8e257352a4758ee57689a4de5f906f98c49df6966e9f92a40137be9",
+      "inheritedV48": true,
+      "v48Sha256": "db5c15d762cd80157fc21b06eb0a2481b4482fba248de008b3ecb0fac07a358c",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/coating-edit.ts",
+      "bytes": 1087,
+      "sha256": "d55ce2ba16e8652aeff74c64939c67b163538deae2a67204656c171e34471c9a",
+      "inheritedV48": true,
+      "v48Sha256": "ddab8d610cb51f4488edec0c6523044e642ef7838ad2a7b3d0fbce7f126a3f9f",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/coating-response.ts",
+      "bytes": 4996,
+      "sha256": "a3a8bbb2fcc9f8895d120931edc46a990247b87fcb460526eca767f732ae208b",
+      "inheritedV48": true,
+      "v48Sha256": "155b001e0e9ead7a72127543dd24d6f56aa1cfa3115461a75d2777714c456fe7",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/coherent-graph.ts",
+      "bytes": 8819,
+      "sha256": "fa8f453a22e7371c5ad17cd6c77a7590dbe706ef8510ce057be83fc9ba25b887",
+      "inheritedV48": true,
+      "v48Sha256": "8797a358c648cce9047ac7206234974b711470e50d959e4643161a872ad1752a",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/coherent-michelson.ts",
+      "bytes": 21448,
+      "sha256": "ba9fecf75db1f8b5251ed88128420e7fcd5b9936cbd3614dc12cf3d2d588a241",
+      "inheritedV48": true,
+      "v48Sha256": "bad9e28216a853768592e0c7ae1d215b55bdc97d3f5832daa5f88f7c4b8aa457",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/coherent-model.ts",
+      "bytes": 7756,
+      "sha256": "647ccc84b2ceb51ce6c46fb2b52051f86956d27f3cb8e03032277efa69b1fd08",
+      "inheritedV48": true,
+      "v48Sha256": "d78b4c6d519aff244a751e19f92b4484403288a650a0f4574f8c3503834e9863",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/coherent.worker.ts",
+      "bytes": 380,
+      "sha256": "98c480e901af3a29c3126851d115f8b01ffe22b8456ad654e705294fa29c73e9",
+      "inheritedV48": true,
+      "v48Sha256": "e03f9a03fff302a135cf61a1f1cc468498c55aad1bbf49f770900fa067163987",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/compiled-frame.mjs",
+      "bytes": 8513,
+      "sha256": "d6c2d1215b2babde7eae4b46ad9d2ca33f56a269f6d25ca2f8e8bf95637d615c",
+      "inheritedV48": true,
+      "v48Sha256": "2124638c4036e69fa77c4c51b335513db7c46b64ab892323d3379f62597617b0"
+    },
+    {
+      "path": "lib/optics/component-catalog.ts",
+      "bytes": 810,
+      "sha256": "58b3fdd020a20b006ec2e01551d0a5b73a8288055560d9f056e60d07c2bd23e1",
+      "inheritedV48": true,
+      "v48Sha256": "d4f06646d93595ce38814f6f411c62af8ae3e489978824ea02357d4054035b93",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/component-data.ts",
+      "bytes": 6584,
+      "sha256": "8a6695247c3650cb8203036c662b1977153b3df068c8262d4f7e781fc00d3e63",
+      "inheritedV48": true,
+      "v48Sha256": "606b2ea43ee9466fcfad3c9ab597f9e1c5dd9b19e670396f941879581d34583e",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/component-delete.ts",
+      "bytes": 13055,
+      "sha256": "d9bacc24e467a310765bbec31131dce73d220d63fd114f18fe5de9f0837314b8",
+      "inheritedV48": true,
+      "v48Sha256": "b5a64a781e8641601219481052dd8f50386236f24ad45b1a098947fbd8a1afe7",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/component-dependencies.ts",
+      "bytes": 10549,
+      "sha256": "0de5cf57c4c471a02c829d1979fa60cb641d1267ffba79038eef63e723c172ee",
+      "inheritedV48": true,
+      "v48Sha256": "e60a7af640bce30286e3853d4ab1d588ff2a58c5560cfff4418bcdf5cdf5b3df",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/component-duplicate.ts",
+      "bytes": 12850,
+      "sha256": "6f412542476b4c4372bf77d58248b4beed266d1dd397f7ad50ff1f65d4f486b3",
+      "inheritedV48": true,
+      "v48Sha256": "b51ec9641634bc5986bc41b5a66bc77beee5004cd3789dad60f91d9d48a9d856",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/component-identity.ts",
+      "bytes": 653,
+      "sha256": "e36c4af1c87506b29d5d45c318f06dba7f44e81e68f694a713c37e75794ac5cf",
+      "inheritedV48": true,
+      "v48Sha256": "0bfda934b5f7ba5d7070a4940861b308f873d3dc9239f8dac31200c6d7c3a2de",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/component-import.ts",
+      "bytes": 35938,
+      "sha256": "9faa35ab11ddf4900524043a748856c8dace4ceb3eabe3846c281f1b9e1c9fb9",
+      "inheritedV48": true,
+      "v48Sha256": "fa89085d7a51195347d4fd8af24e1a19d27d30affa253cf02c3e526b8c0ffc76"
+    },
+    {
+      "path": "lib/optics/component-merge.ts",
+      "bytes": 8174,
+      "sha256": "1fb405e8ec56e0af764c878fa6c457221e7bb1810817b6973e7af86f358d8293",
+      "inheritedV48": true,
+      "v48Sha256": "53c1944bab32e38808c5f11e47d1d8040aac981aaba8c82331cbe31d2ac32430",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/component-parts.ts",
+      "bytes": 6651,
+      "sha256": "395b0d96356c5b215a821b93c94ea3ad4ff3a16306c2dbe87da827a049419601",
+      "inheritedV48": true,
+      "v48Sha256": "ef88a27d3a50947e606fc637e397d6e06701fdc6fd0d9ffabf1d7ffa0ad1990e",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/component-placement.ts",
+      "bytes": 15834,
+      "sha256": "09ba0a1807421b2c56747517e5a28f5c6e3e806db7e089b50695aa05952996f3",
+      "inheritedV48": true,
+      "v48Sha256": "645071e74127c3ad55c8d4376b65471db718ac374576963b79cae5b7d49de42d"
+    },
+    {
+      "path": "lib/optics/component-selection.ts",
+      "bytes": 410,
+      "sha256": "2145035bf5f4808402a4c0fb1aead15730b420d510695cf922e64f4cd5a7b917",
+      "inheritedV48": true,
+      "v48Sha256": "cbbea122d7f6bc4bb5955b86fa68e50e0cc5d75013fdd9e3a822151dc4d9b240",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/component-shortcuts.ts",
+      "bytes": 894,
+      "sha256": "7cb89f473adeb96e40d6cff17e39af3b124b0496a7d610393b151ae392eaf7bb",
+      "inheritedV48": true,
+      "v48Sha256": "998a183be48d2207d4a5d321468b04fdbc07e692b79d333aded4825820271a56",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/detector-edit.ts",
+      "bytes": 8984,
+      "sha256": "e217d92e7e21fdb4dcceb1bc85191afb68a8189ce7b2455a933ae2153e00f5cd",
+      "inheritedV48": true,
+      "v48Sha256": "31f6cdaeb2cb4eda18b9e9755913e6ca03489c4312d6ba68ef18595c5584a0d3",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/detector-export-browser.ts",
+      "bytes": 4064,
+      "sha256": "cbd87531ad8dd906bb681251599e90dfae4a911f8cd234b8d1b1433f52a02fb3",
+      "inheritedV48": true,
+      "v48Sha256": "1f9747bb79affae6aca139ebf3cd62297a620f1aa58f45925421594ab5cc164f",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/detector-export.ts",
+      "bytes": 16607,
+      "sha256": "bd64eefced4fe4062f72b2742399581fa19edbbe3cebeccbb394972ddfec11f1",
+      "inheritedV48": true,
+      "v48Sha256": "8190bb0569ff7e589218ec0aec019b3b266c095e6787a33089f4093d260023bf",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/detector-profile.ts",
+      "bytes": 12640,
+      "sha256": "18671a3e523e6c01886439359d7269c01d201e842ee8adcdbd2c6d81b25b13d1",
+      "inheritedV48": true,
+      "v48Sha256": "c1fb69aa2e93ef4464a10a1ac67d33b10d7268bb1d0c430c588dc4cb7696c527",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/detector-raster.ts",
+      "bytes": 1623,
+      "sha256": "0557de8b9505090379ef3fc14c7a33b911d223883658a02495e8f100c72d8e6f",
+      "inheritedV48": true,
+      "v48Sha256": "2a1a2e6db4c4831ca8d92daf2a66e461cf705275d86eb94287ed6bfd6d4e3067",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/detector-video.ts",
+      "bytes": 11549,
+      "sha256": "2f342e18aa6aaef96ad793dd9441cdcd20269bab5126a7822fa375a52bf5aa31",
+      "inheritedV48": true,
+      "v48Sha256": "24334af8740f298fd15d585eab320dc7dc7af08f58828d9f640377bd877b4ada",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/entrance-measurements.ts",
+      "bytes": 15367,
+      "sha256": "f3529f32d5386c7d99504341dca156820faab00fe16bc867f2b8adab90ca4772",
+      "inheritedV48": true,
+      "v48Sha256": "0324b1f48cf886f3f8869bede2164ffa1c46bfce0cf3d74dba5b736c706e41f8",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/fiber-bundle-layout.ts",
+      "bytes": 8182,
+      "sha256": "f8bb0fb7c0769eea1cdf0b222101d4ef1fe2dc375f04b148346ee18656b5eb20",
+      "inheritedV48": true,
+      "v48Sha256": "0683246bd1c4dc39864f002c7a37953d1ecadb8fcbadfa4626cf5c8cd255aabb",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/fiber-bundle.ts",
+      "bytes": 8376,
+      "sha256": "dd42b7af6e30f13591e710bd63b3c5b1db7fb907373323b2b8a78d62ba21366e",
+      "inheritedV48": true,
+      "v48Sha256": "5da1cfaa355760ace768b188b578557aac52e15e4ef4d06dc8134ab403b819d3",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/files.ts",
+      "bytes": 22665,
+      "sha256": "884b3b952659bd72d98367294ccd3babf2eda51cb1b3a9c2f031ec19ec168646",
+      "inheritedV48": true,
+      "v48Sha256": "ccc18c5e5b95ff594c4da5853e022b24b3d567553a56d7f8620c3a134d0e40cd"
+    },
+    {
+      "path": "lib/optics/geometry-continuity.ts",
+      "bytes": 7043,
+      "sha256": "706f12b5f7ab38d84458b418b7ed74c7457f3242f33ec0b5dd02a982a6799f43",
+      "inheritedV48": true,
+      "v48Sha256": "a3f25f6288ca54dfc691e32e5f5969505def31ebcca49041b949bb601c9ac3bb",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/gradient-data.ts",
+      "bytes": 6777,
+      "sha256": "1e6addeccf16cd07c86531862c243e2dd8cab870c5caf8e3ab88c848086c579e",
+      "inheritedV48": true,
+      "v48Sha256": "969c28bfb6b7281736b0b2bb7dede554ee633e016f099ebadd2ec1c869abb7a1"
+    },
+    {
+      "path": "lib/optics/import-connections.ts",
+      "bytes": 745,
+      "sha256": "5e798c9599b57d7a2b5f1df5a91cc109c50de9cd75aabeec9c9f118f77c4a841",
+      "inheritedV48": true,
+      "v48Sha256": "16525f7d805ace5de45779e790fe572c71224aef98aab62c11fbc7ad65569bce",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/import.ts",
+      "bytes": 5211,
+      "sha256": "8964bfb2976f9c17cc08835fe8ef546b5b7fcf77e8944e77ef175a974e4b0fba",
+      "inheritedV48": true,
+      "v48Sha256": "865293ef127d8426791fdd0c93835aaadc20c1f00eff77d9d6166bf779f4756b"
+    },
+    {
+      "path": "lib/optics/live-trace.ts",
+      "bytes": 9339,
+      "sha256": "93c9f7e1efdb81ef6566da22a0523776d5794468b7f56e70a27cd17f6f16d994",
+      "inheritedV48": true,
+      "v48Sha256": "04361d86700156e635ee32c4d212f57af5f6bddd83c8ced74b78389106d61a6f",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/michelson-example.ts",
+      "bytes": 2771,
+      "sha256": "8646aaa2d78523f40421bc3092ae51a489e4e90c517601da4d427ad32d27cb36",
+      "inheritedV48": true,
+      "v48Sha256": "06194c34292da8fc77efb95d4dd2a848294f2fc7b71d0a541c6795968b01bde1",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/model.ts",
+      "bytes": 16529,
+      "sha256": "aac3bbfa409cb539f92820f9baa2fdc79d7a78b4e9a70b2da1b10ddeca46d3a1",
+      "inheritedV48": true,
+      "v48Sha256": "037bce6132ef54ac9803dc5d248a9dd20553b6db8c51f81b81c29bd53ddef749"
+    },
+    {
+      "path": "lib/optics/motion-indicator.ts",
+      "bytes": 3128,
+      "sha256": "4188ce7b808571973b595d99c37d70655cf6a3da85926d0254081d51d00df37f",
+      "inheritedV48": true,
+      "v48Sha256": "c3777d555267e19d9e040b3d687c675bc337cd0f4b2f9638d0a9d753b43bd494",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/motion.ts",
+      "bytes": 9706,
+      "sha256": "3f07c432a00db229419078e194916b3343d5ccbdf6a5670f1a5ece4bd4e2bdb2",
+      "inheritedV48": true,
+      "v48Sha256": "b2e027d1f9199934b6f5a7099ce1af92fa4fdd9ea58a51b513abbbc86848d460",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/node-alignment.ts",
+      "bytes": 2359,
+      "sha256": "5880603ba7dc09aab11b79e5d141f69d109c6032f0b876f0a18ae31a310a28ea",
+      "inheritedV48": true,
+      "v48Sha256": "f423d2828fb71d7ef9d0f278897640e8baee12312f4accd75cdcb54ea4d8fff1",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/node-analysis.worker.ts",
+      "bytes": 1880,
+      "sha256": "9b2867c93d4297bdc424795a455ed0cbf94f47839acdef69bc23a259e855a9c8",
+      "inheritedV48": true,
+      "v48Sha256": "3ceacb649415553bed80a9dffdc652d5743c9ab2b939d51d3a6bbfb8ec7300c9",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/node-build-ports.ts",
+      "bytes": 7504,
+      "sha256": "c75d3f4ab26a0449ae2962de36067e819dda996d6af0058f75b525264c724289",
+      "inheritedV48": true,
+      "v48Sha256": "627e9c8f2ac88d00d80dbaa4d94edd076e5e19f37a76e0f21e3a09908e48d7b5",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/node-card-layout.ts",
+      "bytes": 2107,
+      "sha256": "f0b87fd235ea8be6babfef3ed0ae00d56d8d172fe9e5085789cebd508e43d04d",
+      "inheritedV48": true,
+      "v48Sha256": "2ebde34f804a9175c7c670530ce21c3e9979c4ba36e71a8af8163fcdfdd31952",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/node-fields.ts",
+      "bytes": 17479,
+      "sha256": "6d3c55d4c9d2dfa8f3b2efe1c795ae8ef0646b8239d60e16c85977c66ab8642e",
+      "inheritedV48": true,
+      "v48Sha256": "f1646e5777d4369bfd72d07ec2863693c365f7a9aeb8d134e2cdb3718f6a0a0b",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/node-presentation.ts",
+      "bytes": 4544,
+      "sha256": "8777f5e4c81b427f44eb30c3ec0c432208341603db0d467232de9ca45e4c738b",
+      "inheritedV48": true,
+      "v48Sha256": "903756d506ade7d96bf71bd544dde19833891183abe23c322fb6db3f078db63a",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/node-spacing.ts",
+      "bytes": 5888,
+      "sha256": "e578eb6760f60203d79f59ef8bcd96f4d2d11bc789ff4ad93b057c0b7d75d726",
+      "inheritedV48": true,
+      "v48Sha256": "0d7c7802380238bab9243b4906bd40a4ae8ebb5206bf916853bea59019ea3757",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/nonsequential.ts",
+      "bytes": 3761,
+      "sha256": "405d16c8d91d35ea3d6bf7e3fb5c9ed82b3e65fa924793066a79aac4fc94586a",
+      "inheritedV48": true,
+      "v48Sha256": "d9e500d63615f05e3fd2796b9948ca916ce90c387067da1ca46a9a4d9ab55f6b"
+    },
+    {
+      "path": "lib/optics/nsc-edit.ts",
+      "bytes": 18365,
+      "sha256": "be5b869f156dcdb3d96a6aa21e73ea55ae2d8c95b3507a45c90e76d4cfde16fd",
+      "inheritedV48": true,
+      "v48Sha256": "0d665aa81c9612ce1866dd716819ad925a1f93963cd0a0628cd4b346b03a2806"
+    },
+    {
+      "path": "lib/optics/nsc-workspace.ts",
+      "bytes": 3052,
+      "sha256": "678285258ed85eb45274fd10b645eef95144e545ba9c260a16e766834ac9aac2",
+      "inheritedV48": true,
+      "v48Sha256": "88c04cb8f5281165be8528e586dac835d2fff519ceebf83d954316429643c8dc",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/optical-analysis.ts",
+      "bytes": 27187,
+      "sha256": "61140f362099c3b7a654e8873cb0600072ec03963ad4342f5ebe6bf4b02ed836",
+      "inheritedV48": true,
+      "v48Sha256": "0647eb6f23b25ac3e2cd358454418e8781004244838614074ceb6c59f9332bc5",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/optical-connections.ts",
+      "bytes": 18729,
+      "sha256": "cf1a90582e561ac9c0c08eeb8ee197a2b44479227d4fc8c655616c33c1db3a6b",
+      "inheritedV48": true,
+      "v48Sha256": "5aa3e900e8080836b0fa9ddf04d005d770ba8c5bb83e8b617c246fd69b1c5e8a"
+    },
+    {
+      "path": "lib/optics/optical-graph-display.ts",
+      "bytes": 2273,
+      "sha256": "5f093284c16137486c48b3c1f30c409a5f504d14bd88973e91f66b6162a37ec0",
+      "inheritedV48": true,
+      "v48Sha256": "357621628c68cb09614b5437f91824204679d8bd4a88787c229467fcdd96cb0d",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/optical-graph-edit.ts",
+      "bytes": 4528,
+      "sha256": "fbe3dbaca37c4fe452688dda2690a6cfe114d6580c7c1fe994b75655ef9f98bd",
+      "inheritedV48": true,
+      "v48Sha256": "0bc9b1fc5c67b3ad0cdf0634fda6da403bb06d73cfe7c40be43beeef94d14594",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/optical-graph-infer.ts",
+      "bytes": 28184,
+      "sha256": "a3a2b7a061104e22c86af5e5fa53b3b68afaff9db58ffc82fbf60dd9a4c5c726",
+      "inheritedV48": true,
+      "v48Sha256": "e798eb5e3340097ee5c69321bc304ceaf77dc86cba68f6e11a5d6eaa225e2ae6",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/optical-graph-layout.ts",
+      "bytes": 16906,
+      "sha256": "76def72d6e6320a27e51655fde9f137d595bb91922711468d61a64bd6a1e7451",
+      "inheritedV48": true,
+      "v48Sha256": "a0549c4cbcb7a9bdc8a4bd7fa14a14ebce60e95701591572d751756ed4c4aaf1",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/optical-graph-model.ts",
+      "bytes": 7916,
+      "sha256": "6385466a6a9ff52b3351d9d8fd74dbdb8db377e44d96d3c9810d9c45476586bc",
+      "inheritedV48": true,
+      "v48Sha256": "1b1233fd5c8076ff284835fec70be362e8e31420b08933b28af271852bd00619",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/optical-graph-selection.ts",
+      "bytes": 1301,
+      "sha256": "d671a6b24fcb4902d0f7c53abf8160a709ac493d1875ee787aa57a43f580f7a2",
+      "inheritedV48": true,
+      "v48Sha256": "9dd04242d23749ec91163f414655a455882628b5f3e379da2b450e4d72ed5874",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/optical-library.ts",
+      "bytes": 9027,
+      "sha256": "074c23683d9f99afa4cc6549361e5b1f2e1e2aa7be25347c98b5f3ebeefed949",
+      "inheritedV48": true,
+      "v48Sha256": "1f3d438a89901fc48f23637836015d438aa2e738a00c6d39f6922d5a0c04ba6e"
+    },
+    {
+      "path": "lib/optics/optics-folder.ts",
+      "bytes": 14178,
+      "sha256": "d051b50f66f458a340f699e505116dfbb64b837cfc9bbb5fe3f31e1e0d641260",
+      "inheritedV48": true,
+      "v48Sha256": "e9be2ec06dacab05454a16ef46b4a89473f081a95909f7c6c47e6a1a2e3f2547"
+    },
+    {
+      "path": "lib/optics/placement-expression-carry.ts",
+      "bytes": 3575,
+      "sha256": "2bbcc7bb2b8e8c7d2960dca99e140c129b9e6fc461650b7c707b25dc7581c7d2",
+      "inheritedV48": true,
+      "v48Sha256": "b1d80514faec6c7f5f76b3ca9143c3fbb3ce9e2d635fba34637ab0b0fa2393bb",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/placement-expressions.ts",
+      "bytes": 7379,
+      "sha256": "5e35592ca5eac5e7c924a6a317407826f05b4bc7d8ebdd60c9b1427d58428309",
+      "inheritedV48": true,
+      "v48Sha256": "1fd7bfc3996deeb14cc9df185f1031d277f72d7575638e6359a40108133a41fa",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/placement-relations.ts",
+      "bytes": 6762,
+      "sha256": "990eca8ac7d5af034ae16e13d6ed8f8d7f6e6017b920f6f1cd4e666f8206cf0a",
+      "inheritedV48": true,
+      "v48Sha256": "030557affc59f29bceae6480726c80df26b79979a8fd51b790b93bf8feb4abad",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/placement-request.d.mts",
+      "bytes": 500,
+      "sha256": "5e3f113f12f67f5ae885f828aec13c2281226fc06aec00b771a4c6ac6ebf9843",
+      "inheritedV48": true
+    },
+    {
+      "path": "lib/optics/placement-request.mjs",
+      "bytes": 10606,
+      "sha256": "583625ddc4395c527d55876771ccab73df8dacac2f46ccb26d3b7ffb41a974f7",
+      "inheritedV48": true,
+      "v48Sha256": "ce4c058d4c85f8f9ccdf1aafa20f0e340cf67831c60d2a4196db6f2155b3168e",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/recognize-imported-components.ts",
+      "bytes": 4867,
+      "sha256": "05d3ec048c2002bd5b5e438477191679415df24d3e1acc03eb5c99dc29682ea6",
+      "inheritedV48": true,
+      "v48Sha256": "d5eb78ae42428aaf286321e0864753a6aaae5d1ac6beff0923957404c710b568",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/remove-graph-connection.ts",
+      "bytes": 940,
+      "sha256": "082c2a7ab67825a4fb56d0a1ea90b5e33ac6576c5c6270585c2ad6747e2459f6",
+      "inheritedV48": true,
+      "v48Sha256": "dcd76a59c385d1b48cff4f72c9ab754fc60c17e34c0fab6729b6cfaa9dce2cf4",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/runtime-response.ts",
+      "bytes": 1419,
+      "sha256": "58f04111e24a9dc97c737496418d5cc9ae1e7686fb2d6f0c08b032ea139414cf",
+      "inheritedV48": true,
+      "v48Sha256": "194397b6a1c215a8734eb08dce6a03c377d47583848f674fc8227b6a2b83b8ca",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/shared-parameters.ts",
+      "bytes": 7904,
+      "sha256": "d4bc101f460a1973624b5835b4ff64edf3d82ef5d8183f6579cf9e4223845f4c",
+      "inheritedV48": true,
+      "v48Sha256": "fc9cd618830c08450dce808fdc714fe16b1839f37ed8e02903aef37f753e3508",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/simplify-references.ts",
+      "bytes": 28873,
+      "sha256": "be6c2b4fdca5984b98f702af941f1ef73ddfa8a283e32abfae8e1c58096d1ec2",
+      "inheritedV48": true,
+      "v48Sha256": "885148305d83923507856c5f51cc213a63f227f1c432d43425adb364217ca335",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/source-seeds.ts",
+      "bytes": 4030,
+      "sha256": "2bdfa2809de43a6055ae733a3a7d355876124d8920b881b3b90aa63abc3a9e25",
+      "inheritedV48": true,
+      "v48Sha256": "fe38579b4155176fe4c3033c2937dd37c7ede0ef4697022f59581d7826939b92",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/starter-system.ts",
+      "bytes": 1304,
+      "sha256": "1c065ccbd4e11460eb095bff7c3a98b0dee729aeb4a0eda0074007a9db6b1987",
+      "inheritedV48": true,
+      "v48Sha256": "2ea6cda01d3631821d9ca8a8453a83209dc7e38ba2c9b082c8f3d90fdbb1d629",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/trace-error.ts",
+      "bytes": 570,
+      "sha256": "d29c781ae49736c5f2b06a587587eddda289dcf4159a463c73b0df83d0299e15",
+      "inheritedV48": true,
+      "v48Sha256": "b98bbdef580bfa07739c9a82814eee153e3edd1b410538f212cc7c94c251a858",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/trace-progress.ts",
+      "bytes": 5448,
+      "sha256": "eae90db53501b963318a4b217ca57d198a06557fce6f5cb7aefe7719401d856e",
+      "inheritedV48": true,
+      "v48Sha256": "deec8221d5d2debfb2eaafbb23b55923d4dc80fb04b0d5824acb70a73a64392b",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/transform-drag.ts",
+      "bytes": 3410,
+      "sha256": "bb0162d4db7aa9d107200d62511ea4bed75537c1fdf2593f9f3a4b1a5ad298ad",
+      "inheritedV48": true,
+      "v48Sha256": "98a9268689abef4e3058392ec29719dec854cf49f27c97ed31fbb726d8d76772",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/use-motion.ts",
+      "bytes": 12058,
+      "sha256": "f6438ba7c87bd616ca684db0748ba15b9c305bac141eddbb8d291c003648a4ae",
+      "inheritedV48": true,
+      "v48Sha256": "ceeada4dc8f12a8e17b5f7e17ef807744ee89eb4e42104a3e33b0d5984a5c5dd",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/optics/zar.ts",
+      "bytes": 7235,
+      "sha256": "be081e260105b10608a5b22fc581d013d1588482a60d12cbd202fae1920b5ba8",
+      "inheritedV48": true,
+      "v48Sha256": "b2916005683c18a37a5b74dff38e50a1db68fd593bad457f002322efe9b877e2"
+    },
+    {
+      "path": "lib/orientation.ts",
+      "bytes": 2656,
+      "sha256": "80cdf78691b3c242586001a2a82a16f1bcb0564896b18f43e2ebd2a95c06ecb6",
+      "inheritedV48": true,
+      "v48Sha256": "c8770f96f1e6bb00ad2bb4ce21ea6c6f3e8f57e1dbaecce70b8d47e3f142a8f7",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/utils.ts",
+      "bytes": 165,
+      "sha256": "2df79cefae8fbcad4881ced342d48a37859afae00d7ff1718f93046d49776bc8",
+      "inheritedV48": true,
+      "v48Sha256": "9304a861c8673bee09e0f12de31773abbde503b02e59dfd74763ddec2e37cf05",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/view-frame.ts",
+      "bytes": 2644,
+      "sha256": "2ba067ecbb7402f3f560745475e87fed005ac6c513d7af94ce7904d5db0301fa",
+      "inheritedV48": true,
+      "v48Sha256": "203397e1c35d4dc500e86faed43d9649c20fdc723a266e0aa6354e0a08e05608",
+      "formatOnly": true
+    },
+    {
+      "path": "lib/view-settings.ts",
+      "bytes": 1578,
+      "sha256": "181d0b0e35c2af0ff3571ef021066f570474b7aafc744dce57c221c708a73634",
+      "inheritedV48": true,
+      "v48Sha256": "b9883f23ee00f245d57cc31175edbe60f82b0ef4887f5611f945a55e850a3832",
+      "formatOnly": true
+    },
+    {
+      "path": "package.json",
+      "bytes": 638,
+      "sha256": "5be6acb4afe2be5fed1dd25deb363870453f725e5031988f7c3a4b8d6d5eff45",
+      "inheritedV48": false
+    },
+    {
+      "path": "public/engine/NSC-LICENSE.txt",
+      "bytes": 1071,
+      "sha256": "06f8c5119f51158c2e0b04cec4db86ea085fb0cb2d3383cdfbeb77ebf3fe0ad9",
+      "inheritedV48": true
+    },
+    {
+      "path": "public/engine/beam-width.py",
+      "bytes": 21413,
+      "sha256": "675a1aa331a0ec33866e43dc76b0c6b6b1c50c8e279ee3f9637c2150cee24060",
+      "inheritedV48": true,
+      "v48Sha256": "83b61e8b92d15beb8b4a28d047572aba2665767f711011bca8d6f996bc8f70f5",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/bootstrap.mjs",
+      "bytes": 2041,
+      "sha256": "791a815f2a3adbdf505a393c403ffeedf1570a3507d4d418973c71491f566d15",
+      "inheritedV48": true,
+      "v48Sha256": "4bbbfa7383ad30f6c816f0e99b09281afb3f5ea2e462be93091a98369665aadb",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/bridge.py",
+      "bytes": 41337,
+      "sha256": "dc43bc805beb7a82abb4f54b097f64e6d71d38df9a9a25a4c9252bed5607ad4b",
+      "inheritedV48": true,
+      "v48Sha256": "a0b074a819a0c455beb947265a1d1ac25ca4281cd41ab8dc7f11de5a2e0be8cd"
+    },
+    {
+      "path": "public/engine/coating_responses.py",
+      "bytes": 15743,
+      "sha256": "19b9ba431949af067c9c26713d29076125af4f854bf240f110f871cb59a81589",
+      "inheritedV48": true,
+      "v48Sha256": "b950df18b53b4a7f524ef91041fb9923a20947b586cacdfa8316fb535a56c589"
+    },
+    {
+      "path": "public/engine/coatings.py",
+      "bytes": 22251,
+      "sha256": "b287e268efecb70fb8ed84fa24f7a638901660ceea6b4bd5ccb2c86ad4363c24",
+      "inheritedV48": true,
+      "v48Sha256": "68c072326917915e8bc0cc482285369cb6aeaf8d2e8a79d858cb8e940faf45ad"
+    },
+    {
+      "path": "public/engine/coherent-michelson.mjs",
+      "bytes": 17550,
+      "sha256": "98b7dd9c4fa4eb77b916c80ab2a9f4c3c154c29fd951bcfa2c70bc0315c8d449",
+      "inheritedV48": true,
+      "v48Sha256": "c775fab69fcdc66a66c80a6ed42395d08ebb2a024ab826697015f0e411f02b76",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/coherent-worker.mjs",
+      "bytes": 467,
+      "sha256": "88d815332a553537a8daccd925184c80b67d2c593c5a6ae9cb08d289fc2b893b",
+      "inheritedV48": true,
+      "v48Sha256": "5983bc50088084514d711738db2039b78671e814ec591f54980f8045d81a50c0",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/compiled-availability.mjs",
+      "bytes": 708,
+      "sha256": "f1f8353ed052cd776cbcae6521da424211705bbafd596be83eddd9bbba7a900f",
+      "inheritedV48": true,
+      "v48Sha256": "2a2a4384d159404700020bf378972b459d6ce000a9b90163b6731fa784ee1133",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/compiled-driver.mjs",
+      "bytes": 5678,
+      "sha256": "6826ff955ca580c4739dc3cc6861ae6917af406c6570e5a352aed71638c3a7f0",
+      "inheritedV48": true,
+      "v48Sha256": "0abea8db6fe49c685e2c380588f4eca8a993135565c02861f4f9f182391a075a"
+    },
+    {
+      "path": "public/engine/compiled/SCIPY-ATTRIBUTION.txt",
+      "bytes": 1300,
+      "sha256": "061bf201bb39594c20cc2348566ef89d0edbb6a55c6ca0ebd964bb07d60ad680",
+      "inheritedV48": true,
+      "v48Sha256": "1806b8c86f61c883e3fc687dd9b26929f95ee3cea8bd01e106d7f6b81ba51adb"
+    },
+    {
+      "path": "public/engine/compiled/SCIPY-LICENSE.txt",
+      "bytes": 1536,
+      "sha256": "c29fb8e5936f33237a8b15256b4c6e93037f05bbf58c3d7b5755aede4c200173",
+      "inheritedV48": true
+    },
+    {
+      "path": "public/engine/compiled/optical-compiled.mjs",
+      "bytes": 28430,
+      "sha256": "f704511814b07650e5dc3d82078bbc5d66d176f8f3e70985e2ec90e32ce3a772",
+      "inheritedV48": true,
+      "v48Sha256": "b50baf9e57cfddd94b6ecc93ab7502a5c11e33323dbd7b6704d4da5dc4f2178a"
+    },
+    {
+      "path": "public/engine/compiled/optical-compiled.wasm",
+      "bytes": 663318,
+      "sha256": "ea53c321196ee2235d6110197e89a0d594ce0cac8f0320f4fc02cd22351b0276",
+      "inheritedV48": true,
+      "v48Sha256": "8fc6333f8b477f4c14388f79d24a88ad20fd8738d3c9e8f6845c2e38f9663c50"
+    },
+    {
+      "path": "public/engine/detector-profile.mjs",
+      "bytes": 10918,
+      "sha256": "c4e904badd3cecb81265bd788b819a05f87ce51b1a8350e58fb68faa4f34ef40",
+      "inheritedV48": true,
+      "v48Sha256": "d42d891a852870d2d37c90c4d5f149e73637cfc8dfc4d341e14a73b23b1c64ac",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/extended_geometry.py",
+      "bytes": 46854,
+      "sha256": "d833f4e57b4bfae98fd595f720fe9b434b5c710e46b23096a68f3c81df1c9064",
+      "inheritedV48": true,
+      "v48Sha256": "d7eaff8962c643a4dd59f3980cce52674b5032d9e57b802a3d81961bb0b8ab95"
+    },
+    {
+      "path": "public/engine/grin9.py",
+      "bytes": 28559,
+      "sha256": "c958a20ad68838145f3e02afb60c089b06104f1663893eec8631068504612e46",
+      "inheritedV48": true,
+      "v48Sha256": "b963a322bf2ecd605f69edf4493aa4dcd40fe57e1364a974f4459321cb8a256d"
+    },
+    {
+      "path": "public/engine/live-placement.py",
+      "bytes": 22514,
+      "sha256": "765a25422da07954a8cb876d55dbfcb415b307b14e2891f6974ea003f28c14db",
+      "inheritedV48": true,
+      "v48Sha256": "70b3225b938453032a553ed3fe84cb361f94db8a1d84540160550bf2ecd97c35"
+    },
+    {
+      "path": "public/engine/node-analysis-core.mjs",
+      "bytes": 22320,
+      "sha256": "b665e4d69cc4b05408a67acb60039662ba46105d3e6b3654d44d45a959f187e0",
+      "inheritedV48": true,
+      "v48Sha256": "acf89082222627529eb1f0d5a759e777b016b870d38957b33404680abb1da8c3",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/node-analysis-worker.mjs",
+      "bytes": 1259,
+      "sha256": "46a10f0812deea6ee5794250f321ae04652840189741973448d9c0fa6eaf0eb4",
+      "inheritedV48": true,
+      "v48Sha256": "ef72520a62e9e40229e5b9d557be366eadc1fc6e617a500e5ce7e6d9e5fa9fc6",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/nsc-bridge.py",
+      "bytes": 98412,
+      "sha256": "0e0f917e2257793378b8b5b301cfb0b9a429bff74879db166f26d0715e82ad6b",
+      "inheritedV48": true,
+      "v48Sha256": "200f1264e0df39e546078928f20bdae4ab1e7ae01adcbee50b67647e5103d983"
+    },
+    {
+      "path": "public/engine/nsc-browser-manifest.json",
+      "bytes": 23106,
+      "sha256": "84cd2b2cf2dcdc9f08d37444a740ab8f8a24ae7c1a421c6b2afd3459b5cba010",
+      "inheritedV48": true,
+      "v48Sha256": "cd4e56fa70cc7f294ea4210b44cadad5656167ab252540d3d41f63abd5a54e07"
+    },
+    {
+      "path": "public/engine/nsc-browser-overlay.zip",
+      "bytes": 206627,
+      "sha256": "81532326e1153feaebd3a511098c16a6900aae32e28d3e3768b129eee706f95b",
+      "inheritedV48": true
+    },
+    {
+      "path": "public/engine/nsc-export.py",
+      "bytes": 21132,
+      "sha256": "590af65ebcfcf6ad9dc182197f4503d5de2992201bef11684764ee38d0ed9ed6",
+      "inheritedV48": true,
+      "v48Sha256": "86ac22e91a6f466cad80d4aa32a3f150322daf746ce3c56dfd24e6b5c6288f52"
+    },
+    {
+      "path": "public/engine/nsc-properties.py",
+      "bytes": 24102,
+      "sha256": "1c38a17523f8e44b49ab8adc3bf775c5d024edb8062b06766502d9223e2bff4f",
+      "inheritedV48": true,
+      "v48Sha256": "3f719c2cb58f42fa9f1599a443b57c1b82ddf217bb548c3e950b47e1a241ad89"
+    },
+    {
+      "path": "public/engine/nsc-worker.mjs",
+      "bytes": 9247,
+      "sha256": "7c8158ed1867e77096b580c4af2412a441b25fcfb6fc26676109b098b7b1a343",
+      "inheritedV48": true,
+      "v48Sha256": "a16982d775565c5dc084e0b8b88d15959ae93af58a34daf7761748189d7bbea2",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/numba-0.61.2-py3-none-any.whl",
+      "bytes": 1072,
+      "sha256": "e1bd6551ef321ac3ae3413c6d1f3472512d4d83f94535fd017319fd2dc93d904",
+      "inheritedV48": true
+    },
+    {
+      "path": "public/engine/optiland-0.6.2-py3-none-any.whl",
+      "bytes": 14815565,
+      "sha256": "39f16425ded6a7f9825b7e4b8776713ddc4fe53c31ddddb6ed0bfb0f04725b44",
+      "inheritedV48": true
+    },
+    {
+      "path": "public/engine/placement-transport.mjs",
+      "bytes": 3383,
+      "sha256": "600a665b7488a74b56beb55add056f3db6eaa7a75936ff18b65dffb3bb74164e",
+      "inheritedV48": true,
+      "v48Sha256": "39e81cbc48121a620163c4a36c7d0ba9317be477c226af9157c9b6dee1d32dce",
+      "formatOnly": true
+    },
+    {
+      "path": "public/engine/pob.py",
+      "bytes": 10802,
+      "sha256": "447c6422fbd611e8be24dc149004f0473dac2a23f7b0a066d35b23020b8bd81c",
+      "inheritedV48": true,
+      "v48Sha256": "5d6977c9ecb47bf6adf01a4bdac92262f856430ba714887bff88ff5b69c83ac3"
+    },
+    {
+      "path": "public/engine/polarization.py",
+      "bytes": 12852,
+      "sha256": "4c7e26a3e5b5732cafa06c4fe286d4e9275d4002ba35cec356f782c96c8938bc",
+      "inheritedV48": true,
+      "v48Sha256": "cdca2793c99f3638c3b4d51f2e255d1c00406188580a40bb1882a6f61e0ec93d"
+    },
+    {
+      "path": "public/engine/vtk-9.4.2-py3-none-any.whl",
+      "bytes": 1027,
+      "sha256": "408e9c4f8368e49fc2d414389956e29b3a422ebc7be4bfaefcc6be0fb262bfc3",
+      "inheritedV48": true
+    },
+    {
+      "path": "public/engine/worker.mjs",
+      "bytes": 1575,
+      "sha256": "b639a8f9cfbb23e7144478b32dcc1c5598a3b3724a76f9bba6f81c54cdf56990",
+      "inheritedV48": true,
+      "v48Sha256": "a7bec47fcd68bf05f5930db426bc1ad285b0cbf6739a7e21c78dba99a9be7764",
+      "formatOnly": true
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 159,
+      "sha256": "856253cea563b76c3f978f1331de86d4250805e15f12be0cd0f3055ee5655cfa",
+      "inheritedV48": false
+    },
+    {
+      "path": "scripts/build-compiled-engine.sh",
+      "bytes": 1410,
+      "sha256": "6a8d0bb07b376d6feeca6ccac8b1dc134b38d5e2a1b73e3ce0c6a1989214b55d",
+      "inheritedV48": true,
+      "v48Sha256": "88535e9878c92fd3cf933abd20b8fc319c94cb269ed2072d7bbd34945b5f9a11"
+    },
+    {
+      "path": "scripts/build-native-addon.sh",
+      "bytes": 1067,
+      "sha256": "bef9309a513aaf97eece4aa2d9df9c86d634fb00d83bc70e0a6cd8c33931a858",
+      "inheritedV48": false
+    },
+    {
+      "path": "scripts/extract-optiland-glasses.py",
+      "bytes": 3985,
+      "sha256": "ba7bb00ca7425ea0108c4e5a9743cfc3e74f541baceccbc531028bd4eed9f3b4",
+      "inheritedV48": false
+    },
+    {
+      "path": "scripts/fetch-thorlabs-zmx.sh",
+      "bytes": 4240,
+      "sha256": "988e087387fd145af5deec6fa096bae0790c4608e9ef1df8617a00960938b376",
+      "inheritedV48": false
+    },
+    {
+      "path": "scripts/update-manifest.mjs",
+      "bytes": 4567,
+      "sha256": "5f05aa9c9d3dda0ef2e7d9dcb2be0f4852d021fb24616a78e3771bbd537286d6",
+      "inheritedV48": false
+    },
+    {
+      "path": "scripts/verify-format.mjs",
+      "bytes": 1859,
+      "sha256": "16c0170765a9e5915e6a11d87405497753fb638879a4d0bf2f331707ed76aeaf",
+      "inheritedV48": false
+    },
+    {
+      "path": "scripts/verify-format.py",
+      "bytes": 1291,
+      "sha256": "c92e05debd9d48c948d51b32814d1a86016a18c97170b13014bf3c88858e9500",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/cli-session.test.mjs",
+      "bytes": 8496,
+      "sha256": "a44d94bf7890bde2846d5f4cdb352ec23291630ad55ae8feb713639f8e26a9ac",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/compiled-engine.test.mjs",
+      "bytes": 7874,
+      "sha256": "d43deab9eade1e75a527eb4f1f71f32afa0f9887c9a206c45d892edad1216355",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/component.test.mjs",
+      "bytes": 26913,
+      "sha256": "f4db323ded573a0824ebcfa971ddd12dbd6746cfdf7b9bac95198bf070cf9063",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/dls.test.mjs",
+      "bytes": 10239,
+      "sha256": "3b3ddec996d8793166661704c1b66d0d4ca6e9785bd5aa09d4baea857611823b",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/element.test.mjs",
+      "bytes": 12830,
+      "sha256": "fa5652176446311c772a659e9562fde7b8a95c957eb5b330bf985cd0e43fae49",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/engine-fixes.test.mjs",
+      "bytes": 8130,
+      "sha256": "b5d05dfc5bb69a1941c5da9e7fb43ba1df333d3655422a8c59ea2390f8878b5e",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/firstorder.test.mjs",
+      "bytes": 11236,
+      "sha256": "723404c24b58d98fa92a4cf40def722ec9454ecf5f45b4ea1c22b2df2671e4e7",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/fixtures/LICENSE-ray-optics.txt",
+      "bytes": 1530,
+      "sha256": "34ca8ce9757b2d56d399900989585a53bf946628f30dd24d668828a3ba87eab5",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/fixtures/PROVENANCE.md",
+      "bytes": 1345,
+      "sha256": "c689df613893c671f96caf257d16cd318fe7df5280f43ab92ae299d8c1fb5279",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/fixtures/achromat_55278.zmx",
+      "bytes": 2904,
+      "sha256": "c148e9ce20e4216004e5a6f66a9d36da232c277ff4201e7612d01475435fcc07",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/fixtures/thorlabs-354710-c.zmx",
+      "bytes": 6186,
+      "sha256": "721ab4b62f3bb9f1fc8192191964240f7e76bca9003c70b8d4bba6ad371293a6",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/glass.test.mjs",
+      "bytes": 8543,
+      "sha256": "bc3300b4685e1493968cee966dac7db116fcd2c30c32987a21a163ee358c5fc5",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/helpers/designs.mjs",
+      "bytes": 1063,
+      "sha256": "ad1c7c71492a7551d97b158ac1114afa6aa5f80c63afb8f280a54526dec49a76",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/helpers/reference-optics.mjs",
+      "bytes": 9570,
+      "sha256": "7aac8b5b5c8fbdba6ae1025e2cd4db4f0383dfafaddddfcfa5b38448cf91b318",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/helpers/vendor-zmx.mjs",
+      "bytes": 7912,
+      "sha256": "146a9477160c7104c88393168a38971c7cee44ba7a15ebd3ef3990e1f7ffe07b",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/hunt-import.test.mjs",
+      "bytes": 21587,
+      "sha256": "6a353a265855caa5783dd0f77521156e8f24be01f1d2f6ee91711719f66f880f",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/hunt-interfaces.test.mjs",
+      "bytes": 36018,
+      "sha256": "75761c5b9904237d97c4a5d629f2d41aa3011bbd914cacd0e43b20abef711fbe",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/hunt-nsc.test.mjs",
+      "bytes": 31672,
+      "sha256": "7932748588c37b651a36d84f5d3b72dfe97d7c5a97923258e92b593dd017a53c",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/hunt-search.test.mjs",
+      "bytes": 21327,
+      "sha256": "c5918735da4a48bec6bee2bf9eb71dca14a00758c9beeb739551d6461198220b",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/hunt-sequential.test.mjs",
+      "bytes": 20104,
+      "sha256": "2576a66d66b8c8638ddaf649f03d160f3e5ecda45980d1a504ac9d147ef85e04",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/hunt-studio.test.mjs",
+      "bytes": 27985,
+      "sha256": "581f00d6773df04fbd6f3b7ea68b28a5096a77885f8198462caaf8d0e93edbeb",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/interfaces.test.mjs",
+      "bytes": 7179,
+      "sha256": "b123c0f128c97391ff5077e9352d8cff317fe4da28b2809219f33f34584d139b",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/irregularity-wedge.test.mjs",
+      "bytes": 18290,
+      "sha256": "4ceb39f269e1e3235e0d4cff20333c28e6d80703335d5f3b251ed2a7fe89c03f",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/layout.test.mjs",
+      "bytes": 4957,
+      "sha256": "e6172826b153ba86ebbcac286c1f77adc6d07299de5ba58a86408f886a9b0950",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/load.test.mjs",
+      "bytes": 7230,
+      "sha256": "89c769c36ae4f6df4610df1893349c9d99d2f81fe50f474ef0035b509502ac1b",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/mounts.test.mjs",
+      "bytes": 14675,
+      "sha256": "1d4a8f0b3b5ac28af5dc407f0fd2b742eb2acf9759ef00bc0679add99587223a",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/nsc-build.test.mjs",
+      "bytes": 19762,
+      "sha256": "77f8b34487485e56e430a1ab345c1328d2eb83bc5201cc6d30459b402ab7ca6e",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/parallel.test.mjs",
+      "bytes": 7773,
+      "sha256": "e37085260591f51f97e0b5d5d70679cb90da52c17cede367f07c8450ba54aa2c",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/parity.test.mjs",
+      "bytes": 8671,
+      "sha256": "91421c3313ae3b837166a4be86d2ab4b8c8464dc9c79d15529a0cba9a966ed1c",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/physics.test.mjs",
+      "bytes": 3645,
+      "sha256": "bc87c55292a913349f7bd4c7bfcce372bf7372e42e559dd347db6b805adef446",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/provenance.test.mjs",
+      "bytes": 4074,
+      "sha256": "6993d746c0a963e408851d74b21aba789a59edde57fb4e5b86d91ddbb30c15a5",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/raman-workflow.test.mjs",
+      "bytes": 8463,
+      "sha256": "7b2647b1b7e17fbb244bfa7e1cc294fd33647fa196d9c2dffacbb5569f614380",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/raman.test.mjs",
+      "bytes": 32896,
+      "sha256": "de797e4d726c0e52ceef7b9b7fdbf5ca91e82209e5b6bb0c91034af094478a88",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/reference.test.mjs",
+      "bytes": 25167,
+      "sha256": "8cc36a17aa01be897bf54308f8a1bc280349ca13c15ba0f95e40e475bc01e73a",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/review-fixes.test.mjs",
+      "bytes": 19790,
+      "sha256": "59084ecb76e53aa5e942b27b8938b130f3789149d2c398c4666ef112fd9e479a",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/robustness.test.mjs",
+      "bytes": 8569,
+      "sha256": "d9150c2d69c04b319b32ce882054faba516e9c8721388d977fbd874ceeb3580f",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/search-advanced.test.mjs",
+      "bytes": 16370,
+      "sha256": "62877f0781418614aaa1999b4aae5eb520abadb3763b765c92fc6482773e8b58",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/search.test.mjs",
+      "bytes": 8854,
+      "sha256": "5a4a1c80c91f4d3107667230ed69f2d43f301efd4ff2e9bc728eeb7e63863d9a",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/studio-client.test.mjs",
+      "bytes": 3804,
+      "sha256": "fc200a2b5bdf7fa78540b844742988162fe50c9b83df805423c7c916f7d89e04",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/studio-live.test.mjs",
+      "bytes": 30314,
+      "sha256": "98c5a9cf3d55cebc377e2b2219a4e7c85d742141c7f1b1f3beb5766851a73d9f",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/studio.test.mjs",
+      "bytes": 4858,
+      "sha256": "893d58e37eb6f5bf14b9ba23837a328459a8340927b110f2e49d9f275b2f7830",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/surface-types.test.mjs",
+      "bytes": 24589,
+      "sha256": "3024dc71dc0a5bf3f96542b887e964c6f6d38ffc27cc60ca50f254362d537979",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/tolerance.test.mjs",
+      "bytes": 13910,
+      "sha256": "087b84a0444640e74f9f1b8e7b7ea31d7bdaf55ab6d99b06ddbc94f49f8c16a8",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/transmission.test.mjs",
+      "bytes": 13299,
+      "sha256": "7a185e12318e7de3ea61e74710c9b77beeebaa1c408784ccac5e0c163a3695ba",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/vendor-thorlabs.test.mjs",
+      "bytes": 11326,
+      "sha256": "70dfff5498c3ee44a161324e17e4eb8414197fe61d0aa7834e962f3c107bfc94",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/wavefront.test.mjs",
+      "bytes": 9127,
+      "sha256": "0d6216fef947d5c07d42661e9da27999701d0b060addfbedde608660e55f79d9",
+      "inheritedV48": false
+    },
+    {
+      "path": "tests/zmf.test.mjs",
+      "bytes": 7780,
+      "sha256": "121252dca0ed4aee3b8502249f0bca37997351a8ddfe23eb08fa3c4effb6b038",
+      "inheritedV48": false
+    }
+  ],
+  "updated": "2026-12-22",
+  "formatting": {
+    "date": "2026-12-16",
+    "tools": "black 25.9.0, prettier 3.9.9",
+    "rule": "Format-only files have the same syntax tree as their v48 original (checked with scripts/verify-format.py and scripts/verify-format.mjs when they were formatted); docstring indentation and redundant parentheses may differ."
+  }
+}

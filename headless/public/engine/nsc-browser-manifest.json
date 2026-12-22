@@ -1,0 +1,445 @@
+{
+  "project": "Optiland non-sequential browser overlay",
+  "upstream": "https://github.com/optiland/optiland",
+  "revision": "a1d25d00d63b964c68d359116832d4a2d79ca997",
+  "status": "unreleased NSC from pinned master over 0.6.2 wheel",
+  "license": "MIT; see LICENSE from same revision",
+  "modifications": [
+    "Omit desktop NSQViewer2D/NSQViewer3D imports and exports from nonsequential/__init__.py. Native browser UI renders the results.",
+    "Backport upstream backend/numpy_backend/creation.py unchanged to preserve Boolean ndarray masks; this shared file differs from0.6.2 by bool-preservation guard only."
+  ],
+  "runtime_constraints": [
+    "NumPy float64 only; use hard detector pixel binning.",
+    "Trimesh/CAD geometry not enabled.",
+    "No polarization; no ZMX file importer included."
+  ],
+  "asset": "nsc-browser-overlay.zip",
+  "asset_sha256": "81532326e1153feaebd3a511098c16a6900aae32e28d3e3768b129eee706f95b",
+  "files": [
+    {
+      "path": "optiland/nonsequential/__init__.py",
+      "upstream_sha256": "8ff0ced0007ae738fa652ea34222df5b49b70996f0666909bfc6472857ce8309",
+      "packaged_sha256": "aaf23146f9fa4a60ee69340c97e2dd21dac642bd98bd188e774040791141083e"
+    },
+    {
+      "path": "optiland/nonsequential/_utils.py",
+      "upstream_sha256": "14693e4fbf188ad325d689ebbb4aebecee47d21c1255aed7024394dc1dfa1613",
+      "packaged_sha256": "14693e4fbf188ad325d689ebbb4aebecee47d21c1255aed7024394dc1dfa1613"
+    },
+    {
+      "path": "optiland/nonsequential/backends/__init__.py",
+      "upstream_sha256": "86c3923f0f36aaa5da947bc9f973b25e9a65c858045912eac1d96bdeb091e867",
+      "packaged_sha256": "86c3923f0f36aaa5da947bc9f973b25e9a65c858045912eac1d96bdeb091e867"
+    },
+    {
+      "path": "optiland/nonsequential/backends/array_backend.py",
+      "upstream_sha256": "ba53cc07828039ae836581ea994afdd11783dcc85131b7f8c03c5f9a984cb6a5",
+      "packaged_sha256": "ba53cc07828039ae836581ea994afdd11783dcc85131b7f8c03c5f9a984cb6a5"
+    },
+    {
+      "path": "optiland/nonsequential/backends/base.py",
+      "upstream_sha256": "3be1e835d7a23a1f2d672e24236ec8b790d2af67e44f82cc980cb46a50d95287",
+      "packaged_sha256": "3be1e835d7a23a1f2d672e24236ec8b790d2af67e44f82cc980cb46a50d95287"
+    },
+    {
+      "path": "optiland/nonsequential/backends/numpy_backend.py",
+      "upstream_sha256": "9a384f6fe806b42a871fda59bcd7d5ba724221efaced0bb1490897f6b2887191",
+      "packaged_sha256": "9a384f6fe806b42a871fda59bcd7d5ba724221efaced0bb1490897f6b2887191"
+    },
+    {
+      "path": "optiland/nonsequential/backends/torch_backend.py",
+      "upstream_sha256": "5541991ceb7915e1881bd5b7a587d9ef4cb6ad7181dbb85692cefb65fb84d521",
+      "packaged_sha256": "5541991ceb7915e1881bd5b7a587d9ef4cb6ad7181dbb85692cefb65fb84d521"
+    },
+    {
+      "path": "optiland/nonsequential/bsdf/__init__.py",
+      "upstream_sha256": "71923b6170e20ea6e7c9aab6b246972ef9587505e8a3393c5ffdf0c59c025df4",
+      "packaged_sha256": "71923b6170e20ea6e7c9aab6b246972ef9587505e8a3393c5ffdf0c59c025df4"
+    },
+    {
+      "path": "optiland/nonsequential/bsdf/base.py",
+      "upstream_sha256": "bb96cb6e69683c90729d428d735c08ec02b19ab5530824b08fd2046716136b91",
+      "packaged_sha256": "bb96cb6e69683c90729d428d735c08ec02b19ab5530824b08fd2046716136b91"
+    },
+    {
+      "path": "optiland/nonsequential/bsdf/harvey_shack.py",
+      "upstream_sha256": "2c53356249a96cee1aa76b0bed2390ced37e1738667ad4c006691be99cb81e1e",
+      "packaged_sha256": "2c53356249a96cee1aa76b0bed2390ced37e1738667ad4c006691be99cb81e1e"
+    },
+    {
+      "path": "optiland/nonsequential/bsdf/lambertian.py",
+      "upstream_sha256": "92ad0b059d06e2ffe82507c29ffca0249efb3417670513ec1866c440cb98c307",
+      "packaged_sha256": "92ad0b059d06e2ffe82507c29ffca0249efb3417670513ec1866c440cb98c307"
+    },
+    {
+      "path": "optiland/nonsequential/bsdf/specular.py",
+      "upstream_sha256": "4cff161d9f5abd2f3eb8550350fc7b3cddb10aaafd2a566a656948e0eb6661a5",
+      "packaged_sha256": "4cff161d9f5abd2f3eb8550350fc7b3cddb10aaafd2a566a656948e0eb6661a5"
+    },
+    {
+      "path": "optiland/nonsequential/bsdf/tabulated.py",
+      "upstream_sha256": "ff5ddfff2a6746d434bdeec61341b58ddaf2ec3cb144883f4a932ff107d02482",
+      "packaged_sha256": "ff5ddfff2a6746d434bdeec61341b58ddaf2ec3cb144883f4a932ff107d02482"
+    },
+    {
+      "path": "optiland/nonsequential/components/__init__.py",
+      "upstream_sha256": "a76d3da2c9f9ebdcff16bde2bb0e67960a07b6e14aefb2f4864b319cdd81d058",
+      "packaged_sha256": "a76d3da2c9f9ebdcff16bde2bb0e67960a07b6e14aefb2f4864b319cdd81d058"
+    },
+    {
+      "path": "optiland/nonsequential/components/absorbing.py",
+      "upstream_sha256": "55fd0780dc46b72624705ccab12648855d0494756a9ea77493aa7f63ca337d0d",
+      "packaged_sha256": "55fd0780dc46b72624705ccab12648855d0494756a9ea77493aa7f63ca337d0d"
+    },
+    {
+      "path": "optiland/nonsequential/components/base.py",
+      "upstream_sha256": "e0f00b990fac9010c38358d947e8d06f90ff1dad9c51229ff8644c1c9cb3f05e",
+      "packaged_sha256": "e0f00b990fac9010c38358d947e8d06f90ff1dad9c51229ff8644c1c9cb3f05e"
+    },
+    {
+      "path": "optiland/nonsequential/components/coating_support.py",
+      "upstream_sha256": "c3ea3237705511d1e2e3c68aa9c4a149bedb5f00da079186f4bdba228f0e5eb4",
+      "packaged_sha256": "c3ea3237705511d1e2e3c68aa9c4a149bedb5f00da079186f4bdba228f0e5eb4"
+    },
+    {
+      "path": "optiland/nonsequential/components/compound.py",
+      "upstream_sha256": "6f189fcbf4929907523f5f158aecd7d1af548369422ddd75904509050c449352",
+      "packaged_sha256": "6f189fcbf4929907523f5f158aecd7d1af548369422ddd75904509050c449352"
+    },
+    {
+      "path": "optiland/nonsequential/components/configs.py",
+      "upstream_sha256": "ee8e1626b4def1ce4094275c167d7da40c0e2402d08556caba58e7297850ac2e",
+      "packaged_sha256": "ee8e1626b4def1ce4094275c167d7da40c0e2402d08556caba58e7297850ac2e"
+    },
+    {
+      "path": "optiland/nonsequential/components/doublet.py",
+      "upstream_sha256": "b640fd5362c84c618e2ea2851784dc2dc43648f7c000fb53fa7c58f735a11442",
+      "packaged_sha256": "b640fd5362c84c618e2ea2851784dc2dc43648f7c000fb53fa7c58f735a11442"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/__init__.py",
+      "upstream_sha256": "ec546c30cdf30433b469288646a55b30d79255b5720480298ac1a24e99021709",
+      "packaged_sha256": "ec546c30cdf30433b469288646a55b30d79255b5720480298ac1a24e99021709"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/analytic/__init__.py",
+      "upstream_sha256": "9a834112536cacddaab1ea34ef895695b9f26288025f4cf65ade754e2eb641df",
+      "packaged_sha256": "9a834112536cacddaab1ea34ef895695b9f26288025f4cf65ade754e2eb641df"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/analytic/annulus.py",
+      "upstream_sha256": "a55e39c1dcedee62f333acabd92912d37276bbaed8891905598f0918c23bafde",
+      "packaged_sha256": "a55e39c1dcedee62f333acabd92912d37276bbaed8891905598f0918c23bafde"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/analytic/conic.py",
+      "upstream_sha256": "8da4b2b84ac83e1dcc670e24c2050c1a2bcc7c5d3b1615dcb36702214dbc5999",
+      "packaged_sha256": "8da4b2b84ac83e1dcc670e24c2050c1a2bcc7c5d3b1615dcb36702214dbc5999"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/analytic/frustum.py",
+      "upstream_sha256": "7c790dbcaa6720569ab1dc70239a33cab45c5569142ab91e7b86857e99bfe775",
+      "packaged_sha256": "7c790dbcaa6720569ab1dc70239a33cab45c5569142ab91e7b86857e99bfe775"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/analytic/plane.py",
+      "upstream_sha256": "f19bc493a3bdb239cb480c46a3762ab4e4682023d59610e4d3f670fd8533174d",
+      "packaged_sha256": "f19bc493a3bdb239cb480c46a3762ab4e4682023d59610e4d3f670fd8533174d"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/analytic/sphere.py",
+      "upstream_sha256": "86d068cebb2973468e266049138a58f57869597fa0cd4752fa53fdda59247102",
+      "packaged_sha256": "86d068cebb2973468e266049138a58f57869597fa0cd4752fa53fdda59247102"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/base.py",
+      "upstream_sha256": "6a7b371e76ef25da4e0295fcf2bec0b0b6d7d8bb3483d741a219db3c56b10085",
+      "packaged_sha256": "6a7b371e76ef25da4e0295fcf2bec0b0b6d7d8bb3483d741a219db3c56b10085"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/mesh/__init__.py",
+      "upstream_sha256": "29d62643403e4a59744bd62ef795bd17fcd1c16e171edec282d55807307f58da",
+      "packaged_sha256": "29d62643403e4a59744bd62ef795bd17fcd1c16e171edec282d55807307f58da"
+    },
+    {
+      "path": "optiland/nonsequential/components/geometry/mesh/mesh_geometry.py",
+      "upstream_sha256": "291ce13a66d608aa24e6a68bcd9d9ce5079a22500d1706e5fa7995010dd0374d",
+      "packaged_sha256": "291ce13a66d608aa24e6a68bcd9d9ce5079a22500d1706e5fa7995010dd0374d"
+    },
+    {
+      "path": "optiland/nonsequential/components/lens.py",
+      "upstream_sha256": "2a4189ead7ef3038e84699f81b35e4378a132963e6dd811e60f3fd0b25356256",
+      "packaged_sha256": "2a4189ead7ef3038e84699f81b35e4378a132963e6dd811e60f3fd0b25356256"
+    },
+    {
+      "path": "optiland/nonsequential/components/mirror.py",
+      "upstream_sha256": "f4635391920149cbdc2e88960cc029e6cee03b81cd282ba256625edecb46b01d",
+      "packaged_sha256": "f4635391920149cbdc2e88960cc029e6cee03b81cd282ba256625edecb46b01d"
+    },
+    {
+      "path": "optiland/nonsequential/components/reflective.py",
+      "upstream_sha256": "aa219cb8a52c2a9336622bb7596275102d1c4bba530e75355fd25b259edf4912",
+      "packaged_sha256": "aa219cb8a52c2a9336622bb7596275102d1c4bba530e75355fd25b259edf4912"
+    },
+    {
+      "path": "optiland/nonsequential/components/refractive.py",
+      "upstream_sha256": "0cb140df9d0d45ac06f37a85619b7b951dca0b8126cb3064c541346b886b7b44",
+      "packaged_sha256": "0cb140df9d0d45ac06f37a85619b7b951dca0b8126cb3064c541346b886b7b44"
+    },
+    {
+      "path": "optiland/nonsequential/components/registry.py",
+      "upstream_sha256": "0812542f8f82582766b56ddf1fc45a120b128a0d9d94e243a33993eb723db1c3",
+      "packaged_sha256": "0812542f8f82582766b56ddf1fc45a120b128a0d9d94e243a33993eb723db1c3"
+    },
+    {
+      "path": "optiland/nonsequential/components/volume.py",
+      "upstream_sha256": "0c9dc93f5e87434c02367fa0f8ce5d0d8de5754a8d4292c70c1c64b3150431a5",
+      "packaged_sha256": "0c9dc93f5e87434c02367fa0f8ce5d0d8de5754a8d4292c70c1c64b3150431a5"
+    },
+    {
+      "path": "optiland/nonsequential/convert.py",
+      "upstream_sha256": "ca0b203bfc9c1094344860cc05b99b4b81e7e7ad4dd3f0f7927563799bdd00cf",
+      "packaged_sha256": "ca0b203bfc9c1094344860cc05b99b4b81e7e7ad4dd3f0f7927563799bdd00cf"
+    },
+    {
+      "path": "optiland/nonsequential/detectors/__init__.py",
+      "upstream_sha256": "6d567c363b0076b30d19c8bcf0f29073ebebfc1cca5bc70e2657f8652406b3be",
+      "packaged_sha256": "6d567c363b0076b30d19c8bcf0f29073ebebfc1cca5bc70e2657f8652406b3be"
+    },
+    {
+      "path": "optiland/nonsequential/detectors/base.py",
+      "upstream_sha256": "366b93375e3df936cbcbd44eb3139a38c5546dd141f02144509c80a9c7f30df0",
+      "packaged_sha256": "366b93375e3df936cbcbd44eb3139a38c5546dd141f02144509c80a9c7f30df0"
+    },
+    {
+      "path": "optiland/nonsequential/detectors/configs.py",
+      "upstream_sha256": "39ff734f0bf6797ef2eb7d5b2bc1d80fe252c3367fda2a2911e6e34d057a1354",
+      "packaged_sha256": "39ff734f0bf6797ef2eb7d5b2bc1d80fe252c3367fda2a2911e6e34d057a1354"
+    },
+    {
+      "path": "optiland/nonsequential/detectors/dispatch.py",
+      "upstream_sha256": "f92589a78a2edfada969b7b2360c1ba3cd96fab0f721808c0702a9c6b1e32488",
+      "packaged_sha256": "f92589a78a2edfada969b7b2360c1ba3cd96fab0f721808c0702a9c6b1e32488"
+    },
+    {
+      "path": "optiland/nonsequential/detectors/far_field.py",
+      "upstream_sha256": "f158155bbeffdd27f67ab6fa1451b1f3045608b97ae9a2f137985e7a7bb21a0b",
+      "packaged_sha256": "f158155bbeffdd27f67ab6fa1451b1f3045608b97ae9a2f137985e7a7bb21a0b"
+    },
+    {
+      "path": "optiland/nonsequential/detectors/irradiance.py",
+      "upstream_sha256": "400a1f9a19abeb3a681e445c23fa206373e9326936bb05a4b5f35032bd00ec7a",
+      "packaged_sha256": "400a1f9a19abeb3a681e445c23fa206373e9326936bb05a4b5f35032bd00ec7a"
+    },
+    {
+      "path": "optiland/nonsequential/detectors/ray_database.py",
+      "upstream_sha256": "a1ad55d3f3bdc472f049751948152a595ba4527483a5542b495b716f7bd872c1",
+      "packaged_sha256": "a1ad55d3f3bdc472f049751948152a595ba4527483a5542b495b716f7bd872c1"
+    },
+    {
+      "path": "optiland/nonsequential/detectors/registry.py",
+      "upstream_sha256": "69e01788e88b0eb1e90f71e79fab8a748625227348fab26c242d0c415ee70e38",
+      "packaged_sha256": "69e01788e88b0eb1e90f71e79fab8a748625227348fab26c242d0c415ee70e38"
+    },
+    {
+      "path": "optiland/nonsequential/detectors/spectral.py",
+      "upstream_sha256": "eea859a1784bf15e6d4d415de5a73ea025ddd878ca24a0800626242905e60c19",
+      "packaged_sha256": "eea859a1784bf15e6d4d415de5a73ea025ddd878ca24a0800626242905e60c19"
+    },
+    {
+      "path": "optiland/nonsequential/diagnostics.py",
+      "upstream_sha256": "5bd570b5cb87c91f1c14b17df30cf03f3c8719bd49b1f40922760e77fcd2dc9f",
+      "packaged_sha256": "5bd570b5cb87c91f1c14b17df30cf03f3c8719bd49b1f40922760e77fcd2dc9f"
+    },
+    {
+      "path": "optiland/nonsequential/ir/__init__.py",
+      "upstream_sha256": "9d17479677e312773b91d7213a5fe57a0a72dc01ca16c566f7a40ceea7b60f04",
+      "packaged_sha256": "9d17479677e312773b91d7213a5fe57a0a72dc01ca16c566f7a40ceea7b60f04"
+    },
+    {
+      "path": "optiland/nonsequential/ir/bsdf_ir.py",
+      "upstream_sha256": "664259c2c234973f8c000830c87c1c1b89c9eac3b4feaa913fc8f1b63ebe84a1",
+      "packaged_sha256": "664259c2c234973f8c000830c87c1c1b89c9eac3b4feaa913fc8f1b63ebe84a1"
+    },
+    {
+      "path": "optiland/nonsequential/ir/interpreter.py",
+      "upstream_sha256": "52f4bb5010e1befee08926f1842c9f75f5a7636e6ffd917fd7ee37e866145c45",
+      "packaged_sha256": "52f4bb5010e1befee08926f1842c9f75f5a7636e6ffd917fd7ee37e866145c45"
+    },
+    {
+      "path": "optiland/nonsequential/ir/lower.py",
+      "upstream_sha256": "fa9a850471a8138d1229380fa9a0187a5774526d80a4359c5926743b31405caa",
+      "packaged_sha256": "fa9a850471a8138d1229380fa9a0187a5774526d80a4359c5926743b31405caa"
+    },
+    {
+      "path": "optiland/nonsequential/ir/medium_ir.py",
+      "upstream_sha256": "962572e84bd6062dd3f8c2ab47c1eda6b83a37a5f9eb3a509ebab6e71ede3f81",
+      "packaged_sha256": "962572e84bd6062dd3f8c2ab47c1eda6b83a37a5f9eb3a509ebab6e71ede3f81"
+    },
+    {
+      "path": "optiland/nonsequential/ir/scene_ir.py",
+      "upstream_sha256": "a3aeb0d07ac770761cc3197f02f24dc51b7529be543abc79780356f434937114",
+      "packaged_sha256": "a3aeb0d07ac770761cc3197f02f24dc51b7529be543abc79780356f434937114"
+    },
+    {
+      "path": "optiland/nonsequential/materials/__init__.py",
+      "upstream_sha256": "d847595b79768ae565a716867acbbde72d1319adf04a4d894d02d6b751830cf7",
+      "packaged_sha256": "d847595b79768ae565a716867acbbde72d1319adf04a4d894d02d6b751830cf7"
+    },
+    {
+      "path": "optiland/nonsequential/materials/nsq_material.py",
+      "upstream_sha256": "a8b2412f6a3f0c3be17001da4d7296c094287edffce3eb406109e7417a25b008",
+      "packaged_sha256": "a8b2412f6a3f0c3be17001da4d7296c094287edffce3eb406109e7417a25b008"
+    },
+    {
+      "path": "optiland/nonsequential/path_recording.py",
+      "upstream_sha256": "fea2257e1a2ee842762a1d3230f48743f195aa947f4f6abac412c1ca96ea58ba",
+      "packaged_sha256": "fea2257e1a2ee842762a1d3230f48743f195aa947f4f6abac412c1ca96ea58ba"
+    },
+    {
+      "path": "optiland/nonsequential/ray_bundle.py",
+      "upstream_sha256": "08a1df4b5208e8fca7d2814ed981a4f16f403baf12db6294952de4e25aca096c",
+      "packaged_sha256": "08a1df4b5208e8fca7d2814ed981a4f16f403baf12db6294952de4e25aca096c"
+    },
+    {
+      "path": "optiland/nonsequential/results/__init__.py",
+      "upstream_sha256": "73b2dfd02677a5b2730e67ed5e116afe64af2783bc3a953f30740050404a4b77",
+      "packaged_sha256": "73b2dfd02677a5b2730e67ed5e116afe64af2783bc3a953f30740050404a4b77"
+    },
+    {
+      "path": "optiland/nonsequential/results/far_field_pattern.py",
+      "upstream_sha256": "6430819ba7efe1966e4884674c511d1d2387e7461bf5b4c297f4f47f5c9e208e",
+      "packaged_sha256": "6430819ba7efe1966e4884674c511d1d2387e7461bf5b4c297f4f47f5c9e208e"
+    },
+    {
+      "path": "optiland/nonsequential/results/irradiance_map.py",
+      "upstream_sha256": "f768cd0568752480f628746613495ae9cdebcdabf9978421e5a7f4c845e5914c",
+      "packaged_sha256": "f768cd0568752480f628746613495ae9cdebcdabf9978421e5a7f4c845e5914c"
+    },
+    {
+      "path": "optiland/nonsequential/results/ray_database.py",
+      "upstream_sha256": "481d7c456dab05b92e24077c1b671169bc540a5ff3a1484dcd6b86e0e4235bef",
+      "packaged_sha256": "481d7c456dab05b92e24077c1b671169bc540a5ff3a1484dcd6b86e0e4235bef"
+    },
+    {
+      "path": "optiland/nonsequential/results/spectral_result.py",
+      "upstream_sha256": "eb4add50175e4bcadb5df9554d962703f5c5a3b1d698c1f1141c666159543a2a",
+      "packaged_sha256": "eb4add50175e4bcadb5df9554d962703f5c5a3b1d698c1f1141c666159543a2a"
+    },
+    {
+      "path": "optiland/nonsequential/rng.py",
+      "upstream_sha256": "a72cf519dcecfa72b7fcb50ec17e4f9208229100cb1c0e273689b85a26a593b3",
+      "packaged_sha256": "a72cf519dcecfa72b7fcb50ec17e4f9208229100cb1c0e273689b85a26a593b3"
+    },
+    {
+      "path": "optiland/nonsequential/sampling.py",
+      "upstream_sha256": "42005830adb1d280a56294e1f3d9c6b3ac9590a3bb5c83ebeabe2516875bb33f",
+      "packaged_sha256": "42005830adb1d280a56294e1f3d9c6b3ac9590a3bb5c83ebeabe2516875bb33f"
+    },
+    {
+      "path": "optiland/nonsequential/scene.py",
+      "upstream_sha256": "688bca268012bba7554acd47f03be2f0bbd1366a1ae572fe46c9015b64fc05a0",
+      "packaged_sha256": "688bca268012bba7554acd47f03be2f0bbd1366a1ae572fe46c9015b64fc05a0"
+    },
+    {
+      "path": "optiland/nonsequential/serialization.py",
+      "upstream_sha256": "e0e8e72b66f2eb9cda635f0ccc3dde5f88d0da64d03baa30b3ca837aee034321",
+      "packaged_sha256": "e0e8e72b66f2eb9cda635f0ccc3dde5f88d0da64d03baa30b3ca837aee034321"
+    },
+    {
+      "path": "optiland/nonsequential/sources/__init__.py",
+      "upstream_sha256": "58f38e80967eff87661792306211613f01f50f52c92ad122d268460c604224ec",
+      "packaged_sha256": "58f38e80967eff87661792306211613f01f50f52c92ad122d268460c604224ec"
+    },
+    {
+      "path": "optiland/nonsequential/sources/base.py",
+      "upstream_sha256": "072b075b0af46338edda652a8598b51c64f418d0fe357f058db969acc45613fb",
+      "packaged_sha256": "072b075b0af46338edda652a8598b51c64f418d0fe357f058db969acc45613fb"
+    },
+    {
+      "path": "optiland/nonsequential/sources/collimated.py",
+      "upstream_sha256": "40fb1a2217d193eac2e9b8bc9125a25332c0c660e253f4877e0bf797786d8e39",
+      "packaged_sha256": "40fb1a2217d193eac2e9b8bc9125a25332c0c660e253f4877e0bf797786d8e39"
+    },
+    {
+      "path": "optiland/nonsequential/sources/configs.py",
+      "upstream_sha256": "fcc1888d9719f362682d3e4319ce89f36a20755d0363efccbaa072b059686a8f",
+      "packaged_sha256": "fcc1888d9719f362682d3e4319ce89f36a20755d0363efccbaa072b059686a8f"
+    },
+    {
+      "path": "optiland/nonsequential/sources/extended.py",
+      "upstream_sha256": "084b3954f3533121b1e00900fd1b165f3c04f1bf9cf4e6a42373cd22998efcb6",
+      "packaged_sha256": "084b3954f3533121b1e00900fd1b165f3c04f1bf9cf4e6a42373cd22998efcb6"
+    },
+    {
+      "path": "optiland/nonsequential/sources/point.py",
+      "upstream_sha256": "958040b0a19d63ed2bc79b774ab146658484fc6779e1b3c471ca2080f30e6f1c",
+      "packaged_sha256": "958040b0a19d63ed2bc79b774ab146658484fc6779e1b3c471ca2080f30e6f1c"
+    },
+    {
+      "path": "optiland/nonsequential/sources/registry.py",
+      "upstream_sha256": "48e5d8f73e1da3dff30b0b2f4b838f013cac1fee74decd0c83630d01df7f73ab",
+      "packaged_sha256": "48e5d8f73e1da3dff30b0b2f4b838f013cac1fee74decd0c83630d01df7f73ab"
+    },
+    {
+      "path": "optiland/nonsequential/tracer.py",
+      "upstream_sha256": "085562404467a66192a50d38e5abab71a5912029476d28a715632fe7e6055be1",
+      "packaged_sha256": "085562404467a66192a50d38e5abab71a5912029476d28a715632fe7e6055be1"
+    },
+    {
+      "path": "optiland/nonsequential/units.py",
+      "upstream_sha256": "7fd9e90eced042dbb544afe5c108da13d5e679c89357ee958afcb229b99c77de",
+      "packaged_sha256": "7fd9e90eced042dbb544afe5c108da13d5e679c89357ee958afcb229b99c77de"
+    },
+    {
+      "path": "optiland/nonsequential/visualization/__init__.py",
+      "upstream_sha256": "6481e18c0a0e3290c9712cf6b30599d99468ccb189f65adfc3de6cae2364a378",
+      "packaged_sha256": "6481e18c0a0e3290c9712cf6b30599d99468ccb189f65adfc3de6cae2364a378"
+    },
+    {
+      "path": "optiland/nonsequential/visualization/rays.py",
+      "upstream_sha256": "f25ad15082b838c7507f15a63557cace5227127cd8ff127b86dde63b79eea1c5",
+      "packaged_sha256": "f25ad15082b838c7507f15a63557cace5227127cd8ff127b86dde63b79eea1c5"
+    },
+    {
+      "path": "optiland/nonsequential/visualization/renderers/__init__.py",
+      "upstream_sha256": "ca143a473cf97f441442a773835d74d07d5c196f1d24ed81f8e6dc421e69220a",
+      "packaged_sha256": "ca143a473cf97f441442a773835d74d07d5c196f1d24ed81f8e6dc421e69220a"
+    },
+    {
+      "path": "optiland/nonsequential/visualization/renderers/base.py",
+      "upstream_sha256": "ac6268a4c207e2e0bf5f14537afb191a50aebbebd5cf135ef321ef9911fea760",
+      "packaged_sha256": "ac6268a4c207e2e0bf5f14537afb191a50aebbebd5cf135ef321ef9911fea760"
+    },
+    {
+      "path": "optiland/nonsequential/visualization/renderers/detector.py",
+      "upstream_sha256": "6783506667919251ec571d640d982d68ac1b8e018fb3d81acffd016e3846ed52",
+      "packaged_sha256": "6783506667919251ec571d640d982d68ac1b8e018fb3d81acffd016e3846ed52"
+    },
+    {
+      "path": "optiland/nonsequential/visualization/renderers/lens.py",
+      "upstream_sha256": "531cfe0b8b32fd0a55680c602448ca34259a1ce1a361dc0ed6454981c0d02013",
+      "packaged_sha256": "531cfe0b8b32fd0a55680c602448ca34259a1ce1a361dc0ed6454981c0d02013"
+    },
+    {
+      "path": "optiland/nonsequential/visualization/renderers/mirror.py",
+      "upstream_sha256": "b4ef432864cfee83b266a31826d7290ee3e4a6ec9df34ff4ba83a0e35959a52a",
+      "packaged_sha256": "b4ef432864cfee83b266a31826d7290ee3e4a6ec9df34ff4ba83a0e35959a52a"
+    },
+    {
+      "path": "optiland/nonsequential/visualization/viewer_2d.py",
+      "upstream_sha256": "141939055594f45cd782b78007a476a91e9546546b360a876b6d3272f129333d",
+      "packaged_sha256": "141939055594f45cd782b78007a476a91e9546546b360a876b6d3272f129333d"
+    },
+    {
+      "path": "optiland/nonsequential/visualization/viewer_3d.py",
+      "upstream_sha256": "8638d8a76450ffe08fbc1c4b4c1607d833da7b33f3c5161c69ed669e097cc725",
+      "packaged_sha256": "8638d8a76450ffe08fbc1c4b4c1607d833da7b33f3c5161c69ed669e097cc725"
+    },
+    {
+      "path": "optiland/backend/numpy_backend/creation.py",
+      "upstream_sha256": "01d5d1b2fbe2bd9c84e095636d9eac1482cd8b5a0138903c2d11536d22cd9418",
+      "packaged_sha256": "01d5d1b2fbe2bd9c84e095636d9eac1482cd8b5a0138903c2d11536d22cd9418"
+    }
+  ]
+}

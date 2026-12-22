@@ -1,0 +1,6 @@
+{
+  "variable": {"target":"object","id":3,"property":"position.2","min":45,"max":85},
+  "values": [50,55,60,65,70,75,80],
+  "objective": {"metric":"detectorRms","detector":3,"goal":"min"},
+  "options": {"rays":10000,"seed":42}
+}

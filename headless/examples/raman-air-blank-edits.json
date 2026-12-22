@@ -1,0 +1,21 @@
+[
+  {
+    "target": "raman",
+    "sample": {
+      "name": "Air blank · glass background only",
+      "calibrated": true,
+      "layers": [
+        {
+          "name": "Air",
+          "thickness": 3.3,
+          "n": 1,
+          "muA": 0,
+          "muSp": 0,
+          "power": 0,
+          "g": 0,
+          "strengths": [0, 0, 0, 0]
+        }
+      ]
+    }
+  }
+]

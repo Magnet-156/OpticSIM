@@ -1,0 +1,104 @@
+{
+  "tolerances": [
+    {
+      "target": "surface",
+      "id": "s1",
+      "property": "radius",
+      "relative": 0.002
+    },
+    {
+      "target": "surface",
+      "id": "s2",
+      "property": "radius",
+      "relative": 0.002
+    },
+    {
+      "target": "surface",
+      "id": "s3",
+      "property": "radius",
+      "relative": 0.002
+    },
+    {
+      "target": "surface",
+      "id": "s4",
+      "property": "radius",
+      "relative": 0.002
+    },
+    {
+      "target": "surface",
+      "id": "s5",
+      "property": "radius",
+      "relative": 0.002
+    },
+    {
+      "target": "surface",
+      "id": "s6",
+      "property": "radius",
+      "relative": 0.002
+    },
+    {
+      "target": "surface",
+      "id": "s1",
+      "property": "thickness",
+      "delta": 0.05,
+      "distribution": "normal"
+    },
+    {
+      "target": "surface",
+      "id": "s2",
+      "property": "thickness",
+      "delta": 0.05,
+      "distribution": "normal"
+    },
+    {
+      "target": "surface",
+      "id": "s3",
+      "property": "thickness",
+      "delta": 0.05,
+      "distribution": "normal"
+    },
+    {
+      "target": "surface",
+      "id": "s4",
+      "property": "thickness",
+      "delta": 0.05,
+      "distribution": "normal"
+    },
+    {
+      "target": "surface",
+      "id": "s5",
+      "property": "thickness",
+      "delta": 0.05,
+      "distribution": "normal"
+    }
+  ],
+  "compensators": [
+    {
+      "target": "surface",
+      "id": "s6",
+      "property": "thickness",
+      "min": 40,
+      "max": 48
+    }
+  ],
+  "compensation": {
+    "algorithm": "dls",
+    "maxEvaluations": 12
+  },
+  "objective": {
+    "fields": "all"
+  },
+  "options": {
+    "rings": 6,
+    "pupilSampling": "gaussian",
+    "arms": 12
+  },
+  "constraints": {
+    "minCenterThickness": 1,
+    "minEdgeThickness": 1,
+    "minEdgeAirGap": 0.5
+  },
+  "trials": 100,
+  "seed": 7,
+  "spec": 0.045
+}

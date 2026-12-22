@@ -1,0 +1,5 @@
+{"id":"capabilities","operation":"catalog"}
+{"id":"status","operation":"status"}
+{"id":"design-a","operation":"create","preset":"nsc-singlet","name":"Agent-created singlet"}
+{"id":"design-b","operation":"create","preset":"empty","name":"New instrument"}
+{"id":"trace-schema","operation":"schema","name":"trace"}

@@ -1,0 +1,4 @@
+# Formatting only: this package has no Python build. The engine files are
+# formatted with black (see AGENTS.md, "Formatting").
+[tool.black]
+line-length = 100

@@ -1,0 +1,1023 @@
+{
+  "format": "optical-workbench",
+  "version": 1,
+  "name": "Dichroic Raman probe · 785 nm",
+  "units": "MM",
+  "aperture": {
+    "type": "EPD",
+    "value": 10
+  },
+  "fieldType": 0,
+  "fields": [],
+  "wavelengths": [
+    {
+      "value": 0.785,
+      "weight": 1
+    }
+  ],
+  "primary": 0,
+  "aiming": "paraxial",
+  "surfaces": [],
+  "glasses": [],
+  "issues": [
+    {
+      "severity": "info",
+      "message": "6 non-sequential object records are available for inspection. All source records, including zero-indexed group parameters, are retained without conversion."
+    },
+    {
+      "severity": "warning",
+      "message": "Saved source, detector, material, coating, scattering, solve and external-file records have not been evaluated. The object inventory does not establish that the system is complete or physically validated."
+    }
+  ],
+  "catalogs": [
+    "SCHOTT"
+  ],
+  "header": [
+    "VERS 150205 1",
+    "MODE NSC",
+    "NAME Dichroic Raman probe · 785 nm",
+    "UNIT MM",
+    "GCAT SCHOTT",
+    "ENVD 20 1",
+    "FTYP 0 0 1 1",
+    "WAVM 1 0.785 1",
+    "PWAV 1",
+    "POLS 0 0 1 0 0 1 0"
+  ],
+  "mode": "NSC",
+  "objects": [
+    {
+      "index": 1,
+      "surface": 1,
+      "type": "NSC_SR2A",
+      "comment": "785 nm pump",
+      "raw": [
+        " NSOH NSC_SR2A 0 0 785 nm pump",
+        " NSOP 0 20 0 90 0 0",
+        " NSOV 0 0 0 0 0 0 0",
+        " NSOW 0 0 0 0 0 0",
+        " NSOS 1 1 1 1 1 1",
+        " NSOO 0 0 0 0 0 0",
+        " NSOD 1 30 0 0 1 0 0 \"\"",
+        " NSOD 2 10000 0 0 1 0 0 \"\"",
+        " NSOD 3 0.05 0 0 1 0 0 \"\"",
+        " NSOD 4 1 0 0 1 0 0 \"\"",
+        " NSOD 5 0 0 0 1 0 0 \"\"",
+        " NSOD 6 2.5 0 0 1 0 0 \"\"",
+        " NSOD 7 2.5 0 0 1 0 0 \"\"",
+        " NSOD 8 0 0 0 1 0 0 \"\"",
+        " NSOD 9 0 0 0 1 0 0 \"\"",
+        " NSOD 10 1 0 0 1 0 0 \"\"",
+        " NSOD 11 1 0 0 1 0 0 \"\"",
+        " NSOD 12 0 0 0 1 0 0 \"\""
+      ],
+      "parameters": [
+        {
+          "index": "1",
+          "value": "30",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "2",
+          "value": "10000",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "3",
+          "value": "0.05",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "4",
+          "value": "1",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "5",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "6",
+          "value": "2.5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "7",
+          "value": "2.5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "8",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "9",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "10",
+          "value": "1",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "11",
+          "value": "1",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "12",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "surface": 1,
+      "type": "NSC_SLEN",
+      "comment": "Shared objective",
+      "raw": [
+        " NSOH NSC_SLEN 0 0 Shared objective",
+        " NSOP 0 0 12 0 0 0 N-BK7",
+        " NSOV 0 0 0 0 0 0 0",
+        " NSOW 0 0 0 0 0 0",
+        " NSOS 1 1 1 1 1 1",
+        " NSOO 0 0 0 0 0 0",
+        " NSOD 1 20.5 0 0 1 0 0 \"\"",
+        " NSOD 2 0 0 0 1 0 0 \"\"",
+        " NSOD 3 6 0 0 1 0 0 \"\"",
+        " NSOD 4 6 0 0 1 0 0 \"\"",
+        " NSOD 5 4 0 0 1 0 0 \"\"",
+        " NSOD 6 -20.5 0 0 1 0 0 \"\"",
+        " NSOD 7 0 0 0 1 0 0 \"\"",
+        " NSOD 8 6 0 0 1 0 0 \"\"",
+        " NSOD 9 6 0 0 1 0 0 \"\"",
+        " NSCS 1 1 AR05",
+        " NSCS 1 2 AR05"
+      ],
+      "parameters": [
+        {
+          "index": "1",
+          "value": "20.5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "2",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "3",
+          "value": "6",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "4",
+          "value": "6",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "5",
+          "value": "4",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "6",
+          "value": "-20.5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "7",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "8",
+          "value": "6",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "9",
+          "value": "6",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "surface": 1,
+      "type": "NSC_RBLK",
+      "comment": "LP805 dichroic",
+      "raw": [
+        " NSOH NSC_RBLK 0 0 LP805 dichroic",
+        " NSOP 0 0 0 135 0 0 N-BK7",
+        " NSOV 0 0 0 0 0 0 0",
+        " NSOW 0 0 0 0 0 0",
+        " NSOS 1 1 1 1 1 1",
+        " NSOO 0 0 0 0 0 0",
+        " NSOD 1 6.5 0 0 1 0 0 \"\"",
+        " NSOD 2 9 0 0 1 0 0 \"\"",
+        " NSOD 3 1 0 0 1 0 0 \"\"",
+        " NSOD 4 6.5 0 0 1 0 0 \"\"",
+        " NSOD 5 9 0 0 1 0 0 \"\"",
+        " NSOD 6 0 0 0 1 0 0 \"\"",
+        " NSOD 7 0 0 0 1 0 0 \"\"",
+        " NSOD 8 0 0 0 1 0 0 \"\"",
+        " NSOD 9 0 0 0 1 0 0 \"\"",
+        " NSCS 1 1 LP805",
+        " NSCS 1 2 AR05"
+      ],
+      "parameters": [
+        {
+          "index": "1",
+          "value": "6.5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "2",
+          "value": "9",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "3",
+          "value": "1",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "4",
+          "value": "6.5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "5",
+          "value": "9",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "6",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "7",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "8",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "9",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "surface": 1,
+      "type": "NSC_SLEN",
+      "comment": "Fiber coupler",
+      "raw": [
+        " NSOH NSC_SLEN 0 0 Fiber coupler",
+        " NSOP 0 -0.331 -13.8 0 0 0 N-BK7",
+        " NSOV 0 0 0 0 0 0 0",
+        " NSOW 0 0 0 0 0 0",
+        " NSOS 1 1 1 1 1 1",
+        " NSOO 0 0 0 0 0 0",
+        " NSOD 1 17.5 0 0 1 0 0 \"\"",
+        " NSOD 2 0 0 0 1 0 0 \"\"",
+        " NSOD 3 5 0 0 1 0 0 \"\"",
+        " NSOD 4 5 0 0 1 0 0 \"\"",
+        " NSOD 5 3.8 0 0 1 0 0 \"\"",
+        " NSOD 6 -17.5 0 0 1 0 0 \"\"",
+        " NSOD 7 0 0 0 1 0 0 \"\"",
+        " NSOD 8 5 0 0 1 0 0 \"\"",
+        " NSOD 9 5 0 0 1 0 0 \"\"",
+        " NSCS 1 1 AR05",
+        " NSCS 1 2 AR05"
+      ],
+      "parameters": [
+        {
+          "index": "1",
+          "value": "17.5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "2",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "3",
+          "value": "5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "4",
+          "value": "5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "5",
+          "value": "3.8",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "6",
+          "value": "-17.5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "7",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "8",
+          "value": "5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "9",
+          "value": "5",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "surface": 1,
+      "type": "NSC_NULL",
+      "comment": "Collection",
+      "raw": [
+        " NSOH NSC_NULL 0 0 Collection",
+        " NSOP 0 -0.331 -29.2 0 0 0",
+        " NSOV 0 0 0 0 0 0 0",
+        " NSOW 0 0 0 0 0 0",
+        " NSOS 1 1 1 1 1 1",
+        " NSOO 0 0 0 0 0 0"
+      ],
+      "parameters": []
+    },
+    {
+      "index": 6,
+      "surface": 1,
+      "type": "NSC_DETE",
+      "comment": "Collection / core-1",
+      "raw": [
+        " NSOH NSC_DETE 5 0 Collection / core-1",
+        " NSOP 0 0 0 0 0 0 ABSORB",
+        " NSOV 0 0 0 0 0 0 0",
+        " NSOW 0 0 0 0 0 0",
+        " NSOS 1 1 1 1 1 1",
+        " NSOO 0 0 0 0 0 0",
+        " NSOD 1 0.3 0 0 1 0 0 \"\"",
+        " NSOD 2 0.3 0 0 1 0 0 \"\"",
+        " NSOD 3 16 0 0 1 0 0 \"\"",
+        " NSOD 4 16 0 0 1 0 0 \"\"",
+        " NSOD 5 0 0 0 1 0 0 \"\"",
+        " NSOD 6 0 0 0 1 0 0 \"\"",
+        " NSOD 7 0 0 0 1 0 0 \"\"",
+        " NSOD 8 0 0 0 1 0 0 \"\"",
+        " NSOD 9 0 0 0 1 0 0 \"\"",
+        " NSOD 10 0 0 0 1 0 0 \"\"",
+        " NSOD 11 0 0 0 1 0 0 \"\"",
+        " NSOD 12 -90 0 0 1 0 0 \"\"",
+        " NSOD 13 90 0 0 1 0 0 \"\"",
+        " NSOD 14 -90 0 0 1 0 0 \"\"",
+        " NSOD 15 90 0 0 1 0 0 \"\"",
+        " NSOD 16 0 0 0 1 0 0 \"\"",
+        " NSOD 17 0 0 0 1 0 0 \"\""
+      ],
+      "parameters": [
+        {
+          "index": "1",
+          "value": "0.3",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "2",
+          "value": "0.3",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "3",
+          "value": "16",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "4",
+          "value": "16",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "5",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "6",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "7",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "8",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "9",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "10",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "11",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "12",
+          "value": "-90",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "13",
+          "value": "90",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "14",
+          "value": "-90",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "15",
+          "value": "90",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "16",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        },
+        {
+          "index": "17",
+          "value": "0",
+          "extra": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "\"\""
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "name": "Non-sequential singlet.zmx",
+    "text": "VERS 150205 1\r\nMODE NSC\r\nNAME Dichroic Raman probe · 785 nm\r\nUNIT MM\r\nGCAT SCHOTT\r\nENVD 20 1\r\nFTYP 0 0 1 1\r\nWAVM 1 0.785 1\r\nPWAV 1\r\nPOLS 0 0 1 0 0 1 0\r\nSURF 0\r\n TYPE STANDARD\r\n DISZ 0\r\nSURF 1\r\n TYPE NONSEQCO\r\n PARM 0 0\r\n NSOH NSC_SR2A 0 0 785 nm pump\r\n NSOP 0 20 0 90 0 0\r\n NSOV 0 0 0 0 0 0 0\r\n NSOW 0 0 0 0 0 0\r\n NSOS 1 1 1 1 1 1\r\n NSOO 0 0 0 0 0 0\r\n NSOD 1 30 0 0 1 0 0 \"\"\r\n NSOD 2 10000 0 0 1 0 0 \"\"\r\n NSOD 3 0.05 0 0 1 0 0 \"\"\r\n NSOD 4 1 0 0 1 0 0 \"\"\r\n NSOD 5 0 0 0 1 0 0 \"\"\r\n NSOD 6 2.5 0 0 1 0 0 \"\"\r\n NSOD 7 2.5 0 0 1 0 0 \"\"\r\n NSOD 8 0 0 0 1 0 0 \"\"\r\n NSOD 9 0 0 0 1 0 0 \"\"\r\n NSOD 10 1 0 0 1 0 0 \"\"\r\n NSOD 11 1 0 0 1 0 0 \"\"\r\n NSOD 12 0 0 0 1 0 0 \"\"\r\n NSOH NSC_SLEN 0 0 Shared objective\r\n NSOP 0 0 12 0 0 0 N-BK7\r\n NSOV 0 0 0 0 0 0 0\r\n NSOW 0 0 0 0 0 0\r\n NSOS 1 1 1 1 1 1\r\n NSOO 0 0 0 0 0 0\r\n NSOD 1 20.5 0 0 1 0 0 \"\"\r\n NSOD 2 0 0 0 1 0 0 \"\"\r\n NSOD 3 6 0 0 1 0 0 \"\"\r\n NSOD 4 6 0 0 1 0 0 \"\"\r\n NSOD 5 4 0 0 1 0 0 \"\"\r\n NSOD 6 -20.5 0 0 1 0 0 \"\"\r\n NSOD 7 0 0 0 1 0 0 \"\"\r\n NSOD 8 6 0 0 1 0 0 \"\"\r\n NSOD 9 6 0 0 1 0 0 \"\"\r\n NSCS 1 1 AR05\r\n NSCS 1 2 AR05\r\n NSOH NSC_RBLK 0 0 LP805 dichroic\r\n NSOP 0 0 0 135 0 0 N-BK7\r\n NSOV 0 0 0 0 0 0 0\r\n NSOW 0 0 0 0 0 0\r\n NSOS 1 1 1 1 1 1\r\n NSOO 0 0 0 0 0 0\r\n NSOD 1 6.5 0 0 1 0 0 \"\"\r\n NSOD 2 9 0 0 1 0 0 \"\"\r\n NSOD 3 1 0 0 1 0 0 \"\"\r\n NSOD 4 6.5 0 0 1 0 0 \"\"\r\n NSOD 5 9 0 0 1 0 0 \"\"\r\n NSOD 6 0 0 0 1 0 0 \"\"\r\n NSOD 7 0 0 0 1 0 0 \"\"\r\n NSOD 8 0 0 0 1 0 0 \"\"\r\n NSOD 9 0 0 0 1 0 0 \"\"\r\n NSCS 1 1 LP805\r\n NSCS 1 2 AR05\r\n NSOH NSC_SLEN 0 0 Fiber coupler\r\n NSOP 0 -0.331 -13.8 0 0 0 N-BK7\r\n NSOV 0 0 0 0 0 0 0\r\n NSOW 0 0 0 0 0 0\r\n NSOS 1 1 1 1 1 1\r\n NSOO 0 0 0 0 0 0\r\n NSOD 1 17.5 0 0 1 0 0 \"\"\r\n NSOD 2 0 0 0 1 0 0 \"\"\r\n NSOD 3 5 0 0 1 0 0 \"\"\r\n NSOD 4 5 0 0 1 0 0 \"\"\r\n NSOD 5 3.8 0 0 1 0 0 \"\"\r\n NSOD 6 -17.5 0 0 1 0 0 \"\"\r\n NSOD 7 0 0 0 1 0 0 \"\"\r\n NSOD 8 5 0 0 1 0 0 \"\"\r\n NSOD 9 5 0 0 1 0 0 \"\"\r\n NSCS 1 1 AR05\r\n NSCS 1 2 AR05\r\n NSOH NSC_NULL 0 0 Collection\r\n NSOP 0 -0.331 -29.2 0 0 0\r\n NSOV 0 0 0 0 0 0 0\r\n NSOW 0 0 0 0 0 0\r\n NSOS 1 1 1 1 1 1\r\n NSOO 0 0 0 0 0 0\r\n NSOH NSC_DETE 5 0 Collection / core-1\r\n NSOP 0 0 0 0 0 0 ABSORB\r\n NSOV 0 0 0 0 0 0 0\r\n NSOW 0 0 0 0 0 0\r\n NSOS 1 1 1 1 1 1\r\n NSOO 0 0 0 0 0 0\r\n NSOD 1 0.3 0 0 1 0 0 \"\"\r\n NSOD 2 0.3 0 0 1 0 0 \"\"\r\n NSOD 3 16 0 0 1 0 0 \"\"\r\n NSOD 4 16 0 0 1 0 0 \"\"\r\n NSOD 5 0 0 0 1 0 0 \"\"\r\n NSOD 6 0 0 0 1 0 0 \"\"\r\n NSOD 7 0 0 0 1 0 0 \"\"\r\n NSOD 8 0 0 0 1 0 0 \"\"\r\n NSOD 9 0 0 0 1 0 0 \"\"\r\n NSOD 10 0 0 0 1 0 0 \"\"\r\n NSOD 11 0 0 0 1 0 0 \"\"\r\n NSOD 12 -90 0 0 1 0 0 \"\"\r\n NSOD 13 90 0 0 1 0 0 \"\"\r\n NSOD 14 -90 0 0 1 0 0 \"\"\r\n NSOD 15 90 0 0 1 0 0 \"\"\r\n NSOD 16 0 0 0 1 0 0 \"\"\r\n NSOD 17 0 0 0 1 0 0 \"\"\r\n DISZ 0\r\n DIAM 0\r\n",
+    "encoding": "utf-8"
+  },
+  "originalSource": {
+    "name": "Non-sequential singlet.zmx",
+    "text": "VERS 150205 1\r\nMODE NSC\r\nNAME Dichroic Raman probe · 785 nm\r\nUNIT MM\r\nGCAT SCHOTT\r\nENVD 20 1\r\nFTYP 0 0 1 1\r\nWAVM 1 .5875618 1\r\nPWAV 1\r\nPOLS 0 0 1 0 0 1 0\r\nSURF 0\r\n TYPE STANDARD\r\n DISZ 0\r\nSURF 1\r\n TYPE NONSEQCO\r\n PARM 0 0\r\n NSOH NSC_SR2A 0 0 Source Two Angle 1\r\n NSOP 0 0 0 0 0 0\r\n NSOV 0 0 0 0 0 0 0\r\n NSOW 0 0 0 0 0 0\r\n NSOS 1 1 1 1 1 1\r\n NSOO 0 0 0 0 0 0\r\n NSOD 1 30 0 0 1 0 0 \"\"\r\n NSOD 2 10000 0 0 1 0 0 \"\"\r\n NSOD 3 1 0 0 1 0 0 \"\"\r\n NSOD 4 1 0 0 1 0 0 \"\"\r\n NSOD 5 0 0 0 1 0 0 \"\"\r\n NSOD 6 1 0 0 1 0 0 \"\"\r\n NSOD 7 1 0 0 1 0 0 \"\"\r\n NSOD 8 0 0 0 1 0 0 \"\"\r\n NSOD 9 0 0 0 1 0 0 \"\"\r\n NSOD 10 1 0 0 1 0 0 \"\"\r\n NSOD 11 1 0 0 1 0 0 \"\"\r\n NSOD 12 0 0 0 1 0 0 \"\"\r\n NSOH NSC_SLEN 0 0 Standard Lens 2\r\n NSOP 0 0 15 0 0 0 N-BK7\r\n NSOV 0 0 0 0 0 0 0\r\n NSOW 0 0 0 0 0 0\r\n NSOS 1 1 1 1 1 1\r\n NSOO 0 0 0 0 0 0\r\n NSOD 1 50 0 0 1 0 0 \"\"\r\n NSOD 2 0 0 0 1 0 0 \"\"\r\n NSOD 3 5 0 0 1 0 0 \"\"\r\n NSOD 4 5 0 0 1 0 0 \"\"\r\n NSOD 5 3 0 0 1 0 0 \"\"\r\n NSOD 6 -50 0 0 1 0 0 \"\"\r\n NSOD 7 0 0 0 1 0 0 \"\"\r\n NSOD 8 5 0 0 1 0 0 \"\"\r\n NSOD 9 5 0 0 1 0 0 \"\"\r\n NSOH NSC_DETE 0 0 Detector Rectangle 3\r\n NSOP 0 0 65 0 0 0\r\n NSOV 0 0 0 0 0 0 0\r\n NSOW 0 0 0 0 0 0\r\n NSOS 1 1 1 1 1 1\r\n NSOO 0 0 0 0 0 0\r\n NSOD 1 10 0 0 1 0 0 \"\"\r\n NSOD 2 10 0 0 1 0 0 \"\"\r\n NSOD 3 128 0 0 1 0 0 \"\"\r\n NSOD 4 128 0 0 1 0 0 \"\"\r\n NSOD 5 0 0 0 1 0 0 \"\"\r\n NSOD 6 0 0 0 1 0 0 \"\"\r\n NSOD 7 0 0 0 1 0 0 \"\"\r\n NSOD 8 0 0 0 1 0 0 \"\"\r\n NSOD 9 0 0 0 1 0 0 \"\"\r\n NSOD 10 0 0 0 1 0 0 \"\"\r\n NSOD 11 0 0 0 1 0 0 \"\"\r\n NSOD 12 -90 0 0 1 0 0 \"\"\r\n NSOD 13 90 0 0 1 0 0 \"\"\r\n NSOD 14 -90 0 0 1 0 0 \"\"\r\n NSOD 15 90 0 0 1 0 0 \"\"\r\n NSOD 16 0 0 0 1 0 0 \"\"\r\n NSOD 17 0 0 0 1 0 0 \"\"\r\n DISZ 0\r\n DIAM 0\r\n",
+    "encoding": "utf-8"
+  },
+  "dependencies": [
+    {
+      "name": "RAMAN-LP.DAT",
+      "kind": "coatings",
+      "encoding": "utf-8",
+      "text": "! Example 805 nm long-pass at 45 deg, constant across angles, s = p\nTABLE LP805\nANGL 0\nWAVE 0.700 0.99 0.99 0.01 0.01\nWAVE 0.795 0.99 0.99 0.01 0.01\nWAVE 0.815 0.02 0.02 0.98 0.98\nWAVE 1.000 0.02 0.02 0.98 0.98\nANGL 90\nWAVE 0.700 0.99 0.99 0.01 0.01\nWAVE 0.795 0.99 0.99 0.01 0.01\nWAVE 0.815 0.02 0.02 0.98 0.98\nWAVE 1.000 0.02 0.02 0.98 0.98\n"
+    },
+    {
+      "name": "OWB-COATINGS.DAT",
+      "text": "! AR05: added by value (reflectance 0.005, transmittance 0.995; s and p; all angles and wavelengths)\nTABLE AR05\nANGL 0\nWAVE 0.2 0.005 0.005 0.995 0.995\nWAVE 20 0.005 0.005 0.995 0.995\nANGL 90\nWAVE 0.2 0.005 0.005 0.995 0.995\nWAVE 20 0.005 0.005 0.995 0.995\n",
+      "encoding": "utf-8",
+      "kind": "coatings"
+    }
+  ],
+  "nscWorkspace": {
+    "sources": {
+      "1": {
+        "enabled": true,
+        "rays": 10000,
+        "color": "#e15241",
+        "visible": true
+      }
+    },
+    "beam": {
+      "enabled": true,
+      "axis": 2,
+      "samples": 201
+    }
+  },
+  "nscComponents": [
+    {
+      "id": "82779e7b-e1f7-489e-b1f7-04dce3813ea9",
+      "name": "Collection",
+      "objects": [
+        5,
+        6
+      ],
+      "fiberBundle": {
+        "spec": {
+          "version": 1,
+          "layout": "round",
+          "pitchUm": 1,
+          "columns": 1,
+          "angular": "uniform-radiance",
+          "detectorPixels": 16,
+          "cores": [
+            {
+              "id": "core-1",
+              "xUm": 0,
+              "yUm": 0,
+              "cladding": [],
+              "naMode": "specified",
+              "na": 0.22,
+              "powerW": 0,
+              "rays": 1,
+              "wavelength": 0,
+              "role": "collector",
+              "diameterUm": 600,
+              "coreIndex": 1.457
+            }
+          ]
+        },
+        "anchor": 5,
+        "coreObjects": {
+          "core-1": 6
+        }
+      }
+    }
+  ],
+  "raman": {
+    "name": "Oral mucosa",
+    "origin": [
+      0,
+      0,
+      34.9
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "width": 18,
+    "peaks": [
+      {
+        "shift": 1003,
+        "fwhm": 22
+      },
+      {
+        "shift": 1250,
+        "fwhm": 22
+      },
+      {
+        "shift": 1450,
+        "fwhm": 22
+      },
+      {
+        "shift": 1655,
+        "fwhm": 22
+      }
+    ],
+    "layers": [
+      {
+        "name": "Epithelium",
+        "thickness": 0.3,
+        "n": 1.4,
+        "muA": 0.09,
+        "muSp": 0.25,
+        "g": 0.9,
+        "strengths": [
+          0.44,
+          0.5,
+          1,
+          0.83
+        ],
+        "power": 0.936
+      },
+      {
+        "name": "Stroma",
+        "thickness": 3,
+        "n": 1.4,
+        "muA": 0.045,
+        "muSp": 1.65,
+        "g": 0.9,
+        "strengths": [
+          0.28,
+          0.88,
+          0.94,
+          1
+        ],
+        "power": 2.185
+      }
+    ],
+    "calibrated": false
+  }
+}

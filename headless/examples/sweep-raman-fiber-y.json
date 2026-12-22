@@ -1,0 +1,6 @@
+{
+  "variable": {"target": "object", "id": 5, "property": "position.1", "min": -0.931, "max": 0.269},
+  "values": [-0.931, -0.781, -0.631, -0.481, -0.406, -0.331, -0.256, -0.181, -0.031, 0.119, 0.269],
+  "objective": {"metric": "ramanSignal", "source": 1, "detector": 6, "grid": 48},
+  "options": {"rays": 100000, "seed": 42}
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "optical-workbench": {
+      "command": "node",
+      "args": ["/absolute/path/to/optical-workbench-headless/bin/owb.mjs","mcp"],
+      "env": {"OWB_PYTHON":"/absolute/path/to/optical-workbench-headless/.venv/bin/python"}
+    }
+  }
+}

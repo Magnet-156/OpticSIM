@@ -1,0 +1,22 @@
+{
+  "tolerances": [
+    {"target":"surface","surface":"s1","property":"irregularity","delta":1,"distribution":"normal"},
+    {"target":"surface","surface":"s3","property":"irregularity","delta":1,"distribution":"normal"},
+    {"target":"surface","surface":"s4","property":"irregularity","delta":1,"distribution":"normal"},
+    {"target":"surface","surface":"s6","property":"irregularity","delta":1,"distribution":"normal"},
+    {"target":"surface","surface":"s3","property":"wedge.x","delta":0.02,"distribution":"normal"},
+    {"target":"surface","surface":"s3","property":"wedge.y","delta":0.02,"distribution":"normal"},
+    {"target":"surface","surface":"s6","property":"tir.x","delta":0.01,"distribution":"normal"},
+    {"target":"surface","surface":"s6","property":"tir.y","delta":0.01,"distribution":"normal"},
+    {"target":"surface","surface":"s4","property":"decenter.x","delta":0.02,"distribution":"normal"},
+    {"target":"surface","surface":"s4","property":"decenter.y","delta":0.02,"distribution":"normal"}
+  ],
+  "compensators": [{"target":"surface","id":"s6","property":"thickness","min":40,"max":48}],
+  "compensation": {"algorithm":"dls","maxEvaluations":12},
+  "objective": {"fields":"all"},
+  "options": {"rings":6,"pupilSampling":"gaussian","arms":12},
+  "constraints": {"minCenterThickness":1,"minEdgeThickness":1,"minEdgeAirGap":0.5},
+  "trials": 100,
+  "seed": 7,
+  "spec": 0.045
+}

@@ -1,0 +1,18 @@
+{
+  "name": "optical-workbench-headless",
+  "version": "0.18.0",
+  "private": true,
+  "type": "module",
+  "description": "Code-first optical design, tracing and bounded optimisation for AI agents. Based on Optical Workbench v48.",
+  "engines": { "node": ">=24.13.0" },
+  "bin": { "owb": "./bin/owb.mjs" },
+  "exports": "./headless/index.mjs",
+  "scripts": {
+    "test": "node --test --test-concurrency=3 tests/*.test.mjs",
+    "start": "node bin/owb.mjs",
+    "mcp": "node bin/owb.mjs mcp",
+    "bench": "node bench/benchmark.mjs",
+    "bench:features": "node bench/features.mjs",
+    "manifest": "node scripts/update-manifest.mjs"
+  }
+}

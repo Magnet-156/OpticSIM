@@ -1,0 +1,18 @@
+{
+  "objective": {"metric": "ramanSignal", "source": 1, "detector": 6, "grid": 40},
+  "options": {"rays": 12000, "seed": 42},
+  "spec": 0.0006357727264022197,
+  "trials": 64,
+  "seed": 909,
+  "tolerances": [
+    {"target": "object", "id": 2, "property": "parameter.1", "relative": 0.005},
+    {"target": "object", "id": 2, "property": "parameter.6", "relative": 0.005},
+    {"target": "object", "id": 2, "property": "parameter.5", "delta": 0.05},
+    {"target": "object", "id": 2, "property": "position.0", "delta": 0.025},
+    {"target": "object", "id": 2, "property": "position.1", "delta": 0.025},
+    {"target": "object", "id": 2, "property": "position.2", "delta": 0.1},
+    {"target": "object", "id": 5, "property": "position.0", "delta": 0.025},
+    {"target": "object", "id": 5, "property": "position.1", "delta": 0.025},
+    {"target": "object", "id": 5, "property": "position.2", "delta": 0.1}
+  ]
+}

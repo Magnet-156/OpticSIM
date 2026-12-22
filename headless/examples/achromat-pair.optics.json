@@ -1,0 +1,289 @@
+{
+  "format": "optical-workbench",
+  "version": 1,
+  "name": "Achromat pair (N-SF5/N-BK7)",
+  "units": "MM",
+  "aperture": {
+    "type": "EPD",
+    "value": 22
+  },
+  "fieldType": 0,
+  "fields": [
+    {
+      "x": 0,
+      "y": 0,
+      "weight": 1
+    },
+    {
+      "x": 0,
+      "y": 1.5,
+      "weight": 1
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "weight": 1
+    }
+  ],
+  "wavelengths": [
+    {
+      "value": 0.4861327,
+      "weight": 1
+    },
+    {
+      "value": 0.5875618,
+      "weight": 1
+    },
+    {
+      "value": 0.6562725,
+      "weight": 1
+    }
+  ],
+  "primary": 1,
+  "aiming": "paraxial",
+  "surfaces": [
+    {
+      "id": "object",
+      "type": "STANDARD",
+      "comment": "Object at infinity",
+      "radius": 0,
+      "thickness": "Infinity",
+      "material": "AIR",
+      "semiDiameter": 12.5,
+      "conic": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stop": false,
+      "aperture": {
+        "type": "none",
+        "min": 0,
+        "max": 12.5,
+        "x": 12.5,
+        "y": 12.5
+      },
+      "raw": []
+    },
+    {
+      "id": "s1",
+      "type": "STANDARD",
+      "comment": "",
+      "radius": 129.94,
+      "thickness": 2.5,
+      "material": "N-SF5",
+      "semiDiameter": 12.5,
+      "conic": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stop": true,
+      "aperture": {
+        "type": "none",
+        "min": 0,
+        "max": 12.5,
+        "x": 12.5,
+        "y": 12.5
+      },
+      "raw": []
+    },
+    {
+      "id": "s2",
+      "type": "STANDARD",
+      "comment": "",
+      "radius": 44.64,
+      "thickness": 6,
+      "material": "N-BK7",
+      "semiDiameter": 12.5,
+      "conic": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stop": false,
+      "aperture": {
+        "type": "none",
+        "min": 0,
+        "max": 12.5,
+        "x": 12.5,
+        "y": 12.5
+      },
+      "raw": []
+    },
+    {
+      "id": "s3",
+      "type": "STANDARD",
+      "comment": "",
+      "radius": -61.47,
+      "thickness": 5.63,
+      "material": "AIR",
+      "semiDiameter": 12.5,
+      "conic": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stop": false,
+      "aperture": {
+        "type": "none",
+        "min": 0,
+        "max": 12.5,
+        "x": 12.5,
+        "y": 12.5
+      },
+      "raw": []
+    },
+    {
+      "id": "s4",
+      "type": "STANDARD",
+      "comment": "",
+      "radius": 61.47,
+      "thickness": 6,
+      "material": "N-BK7",
+      "semiDiameter": 12.5,
+      "conic": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stop": false,
+      "aperture": {
+        "type": "none",
+        "min": 0,
+        "max": 12.5,
+        "x": 12.5,
+        "y": 12.5
+      },
+      "raw": []
+    },
+    {
+      "id": "s5",
+      "type": "STANDARD",
+      "comment": "",
+      "radius": -44.64,
+      "thickness": 2.5,
+      "material": "N-SF5",
+      "semiDiameter": 12.5,
+      "conic": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stop": false,
+      "aperture": {
+        "type": "none",
+        "min": 0,
+        "max": 12.5,
+        "x": 12.5,
+        "y": 12.5
+      },
+      "raw": []
+    },
+    {
+      "id": "s6",
+      "type": "STANDARD",
+      "comment": "",
+      "radius": -129.94,
+      "thickness": 43.7077,
+      "material": "AIR",
+      "semiDiameter": 12.5,
+      "conic": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stop": false,
+      "aperture": {
+        "type": "none",
+        "min": 0,
+        "max": 12.5,
+        "x": 12.5,
+        "y": 12.5
+      },
+      "raw": []
+    },
+    {
+      "id": "image",
+      "type": "STANDARD",
+      "comment": "Image",
+      "radius": 0,
+      "thickness": 0,
+      "material": "AIR",
+      "semiDiameter": 10,
+      "conic": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stop": false,
+      "aperture": {
+        "type": "none",
+        "min": 0,
+        "max": 12.5,
+        "x": 12.5,
+        "y": 12.5
+      },
+      "raw": []
+    }
+  ],
+  "glasses": [],
+  "issues": [
+    {
+      "severity": "info",
+      "message": "Source records are retained. DIAM is used for drawing; only explicit clear apertures clip rays. Full external-solver numerical equivalence has not been established."
+    }
+  ],
+  "catalogs": [
+    "SCHOTT"
+  ],
+  "header": []
+}

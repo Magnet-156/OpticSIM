@@ -1,0 +1,10 @@
+{
+  "method": "combined",
+  "source": 1,
+  "detectors": [6],
+  "rays": 1000000,
+  "seed": 73,
+  "grid": 64,
+  "paths": true,
+  "maps": true
+}

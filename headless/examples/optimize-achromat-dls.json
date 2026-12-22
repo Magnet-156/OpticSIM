@@ -1,0 +1,14 @@
+{
+  "variables": [
+    {"target":"surface","id":"s6","property":"thickness","min":35,"max":50},
+    {"target":"surface","id":"s3","property":"thickness","min":1,"max":12},
+    {"target":"surface","id":"s2","property":"radius","min":30,"max":70},
+    {"target":"surface","id":"s5","property":"radius","min":-70,"max":-30}
+  ],
+  "objective": {"metric":"rms","fields":"all","combine":"rms"},
+  "options": {"rings":6,"pupilSampling":"gaussian","arms":12},
+  "constraints": {"minCenterThickness":1,"minEdgeThickness":1,"minEdgeAirGap":0.5},
+  "algorithm": "dls",
+  "maxEvaluations": 200,
+  "verify": true
+}

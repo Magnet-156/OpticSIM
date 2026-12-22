@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+headless/results/
+headless/.owb-cache/
+
+# Local native builds are CPU and OS specific. Build from the checked-in C++.
+headless/headless/native/*.node
+*.dSYM/
+
+# Local developer configuration
+.env
+.env.*
+!.env.example

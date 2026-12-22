@@ -1,0 +1,25 @@
+The DOP853 coefficient arrays in dop853-tableau.hpp and the adaptive stepping,
+error-estimation and dense-output algorithm in grin.hpp are derived from:
+
+SciPy 1.14.1
+https://github.com/scipy/scipy/tree/v1.14.1/scipy/integrate/_ivp
+  dop853_coefficients.py
+  rk.py: RungeKutta, DOP853, Dop853DenseOutput
+  common.py: select_initial_step
+
+The coefficient values were extracted from the pinned SciPy 1.14.1 runtime as
+binary64 values and emitted with 17 significant decimal digits, preserving
+their binary64 representation. The C++ implementation retains the DOP853
+8th-order adaptive method, 7th-order dense interpolation and the E3/E5 error
+estimator; it specializes the state to isotropic Gradient-9 geometric optics.
+
+SciPy is distributed under the BSD 3-Clause license. The complete, unmodified
+SciPy 1.14.1 license is provided alongside this notice as SCIPY-LICENSE.txt.
+Source: https://raw.githubusercontent.com/scipy/scipy/v1.14.1/LICENSE.txt
+
+Carry SCIPY-LICENSE.txt and this notice with source distributions and with
+published compiled-engine assets (or the application's third-party notices).
+
+Gradient-9 law and millimetre-unit restrictions are documented separately in
+the optical component importer and reference engine. These coefficients do
+not contain proprietary or vendor lens data.

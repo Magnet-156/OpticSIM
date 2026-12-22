@@ -1,0 +1,8 @@
+{
+  "variables": [
+    {"target":"surface","id":"s2","property":"thickness","min":35,"max":60,"step":4}
+  ],
+  "objective": {"metric":"rms","goal":"min"},
+  "options": {"rings":8,"seed":42},
+  "maxEvaluations": 35
+}

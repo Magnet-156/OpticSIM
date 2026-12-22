@@ -1,0 +1,8 @@
+{
+  "variables": [{"target":"object","id":3,"property":"position.2","min":55,"max":75,"step":4}],
+  "objective": {"metric":"detectorRms","detector":3,"goal":"min"},
+  "options": {"rays":50000,"seed":42},
+  "algorithm": "pattern",
+  "maxEvaluations": 30,
+  "verify": {"seeds":5,"rayMultiplier":4}
+}
